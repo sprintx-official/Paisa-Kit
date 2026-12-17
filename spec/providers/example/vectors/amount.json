@@ -1,0 +1,44 @@
+{
+  "specVersion": 1,
+  "provider": "example",
+  "vectors": [
+    {
+      "id": "amount-whole",
+      "kind": "amount",
+      "inputs": { "amount": "1500" },
+      "expected": { "minor": "150000", "decimal": "1500.00" }
+    },
+    {
+      "id": "amount-one-decimal",
+      "kind": "amount",
+      "description": "0.1 must be exactly 10 paisa, with no float error.",
+      "inputs": { "amount": "0.1" },
+      "expected": { "minor": "10", "decimal": "0.10" }
+    },
+    {
+      "id": "amount-two-decimals",
+      "kind": "amount",
+      "inputs": { "amount": "1234.50" },
+      "expected": { "minor": "123450", "decimal": "1234.50" }
+    },
+    {
+      "id": "amount-too-precise",
+      "kind": "amount",
+      "description": "More than two decimals is rejected, never rounded.",
+      "inputs": { "amount": "10.005" },
+      "expected": { "error": true }
+    },
+    {
+      "id": "amount-negative",
+      "kind": "amount",
+      "inputs": { "amount": "-5" },
+      "expected": { "error": true }
+    },
+    {
+      "id": "amount-float-noise",
+      "kind": "amount",
+      "inputs": { "amount": "0.30000000000000004" },
+      "expected": { "error": true }
+    }
+  ]
+}

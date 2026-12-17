@@ -1,0 +1,38 @@
+{
+  "specVersion": 1,
+  "id": "example",
+  "name": "Example provider (fictional)",
+  "notes": "Fictional provider used to define the spec format and to drive the mock gateway. It describes no real bank or wallet.",
+  "environments": {
+    "sandbox": { "baseUrl": "https://sandbox.example.invalid" },
+    "production": { "baseUrl": "https://api.example.invalid" }
+  },
+  "amount": { "currency": "PKR", "exponent": 2, "format": "decimal" },
+  "fields": {
+    "callback": {
+      "orderId": { "type": "string", "required": true },
+      "amount": { "type": "amount", "required": true },
+      "transactionId": { "type": "string", "required": false },
+      "status": { "type": "enum", "values": ["success", "failed", "cancelled"], "required": true },
+      "responseCode": { "type": "string", "required": false },
+      "hash": { "type": "string", "required": true }
+    }
+  },
+  "signing": {
+    "callback": {
+      "algorithm": "hmac-sha256",
+      "key": "{secret}",
+      "signatureField": "hash",
+      "message": {
+        "prefix": "",
+        "suffix": "",
+        "fields": "sorted",
+        "includeNames": false,
+        "separator": "&",
+        "skipEmpty": true,
+        "exclude": ["hash"]
+      },
+      "encoding": "hex-upper"
+    }
+  }
+}

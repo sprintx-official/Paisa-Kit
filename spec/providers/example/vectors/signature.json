@@ -1,0 +1,48 @@
+{
+  "specVersion": 1,
+  "provider": "example",
+  "vectors": [
+    {
+      "id": "callback-success",
+      "kind": "signature",
+      "description": "Sorted values joined with &, the hash field excluded, HMAC-SHA256 as upper-case hex.",
+      "rule": "callback",
+      "inputs": {
+        "secret": "test-secret-not-real",
+        "fields": {
+          "orderId": "ORD-1001",
+          "amount": "1234.50",
+          "transactionId": "TXN-777",
+          "status": "success",
+          "responseCode": "00",
+          "hash": "ignored-because-excluded"
+        }
+      },
+      "expected": {
+        "message": "1234.50&ORD-1001&00&success&TXN-777",
+        "signature": "B235EABB5697F8590442AA5AE959EFCD0771FCA248DF5CEA3B8B8522AD2D35D3"
+      }
+    },
+    {
+      "id": "callback-empty-fields-skipped",
+      "kind": "signature",
+      "description": "Empty fields are left out of the signed message.",
+      "rule": "callback",
+      "inputs": {
+        "secret": "test-secret-not-real",
+        "fields": {
+          "orderId": "ORD-1002",
+          "amount": "10.00",
+          "transactionId": "",
+          "status": "failed",
+          "responseCode": "51",
+          "hash": ""
+        }
+      },
+      "expected": {
+        "message": "10.00&ORD-1002&51&failed",
+        "signature": "6118BE1FC08C076A16DB324F4106E1EC37078E5CD965575BA661F78036D78B53"
+      }
+    }
+  ]
+}
