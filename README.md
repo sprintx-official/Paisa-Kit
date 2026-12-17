@@ -28,11 +28,11 @@ Planned next: `jazzcash`, `easypaisa`, `ubl` provider packages and `express`, `n
 
 ## Develop
 
-Requires Node 18.17+ and pnpm.
+Requires Node 20+ and pnpm.
 
 ```
 pnpm install
-pnpm check        # lint, format check, typecheck, tests (against the mock gateway) and spec examples
+pnpm check        # lint, format check, unused code, typecheck, tests (against the mock gateway) and spec examples
 ```
 
 By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). See [CONTRIBUTING.md](CONTRIBUTING.md) for branch names, commit message rules and code style.

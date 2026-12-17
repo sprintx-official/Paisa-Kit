@@ -24,7 +24,7 @@ pnpm workspaces monorepo, ESM TypeScript.
 
 ## Development
 
-- `pnpm install`, then `pnpm check` (lint, format check, typecheck, tests, spec examples). Run it before saying work is done.
+- `pnpm install`, then `pnpm check` (lint, format check, unused code, typecheck, tests, spec examples). Run it before saying work is done.
 - Tests run against source with Vitest and the mock gateway. No real provider account is needed.
 - Hooks run automatically on commit. Never bypass them (`--no-verify`).
 - `.claude/settings.json` enforces guardrails: no editing secret, key or PDF files, no skipping hooks, and a prompt before commit, push or dependency changes. See ADR 0009.

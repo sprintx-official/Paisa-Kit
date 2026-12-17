@@ -12,15 +12,15 @@ Live reference for what PaisaKit runs on today. Versions reflect the current `pa
 
 ## Language and runtime
 
-| Purpose         | Tool                           | Version                |
-| --------------- | ------------------------------ | ---------------------- |
-| Language        | TypeScript (pinned to 6.0)     | 6.0                    |
-| Runtime         | Node.js                        | 18.17+ (CI: 20 and 22) |
-| Package manager | pnpm                           | 10.33                  |
-| Module format   | ESM (`NodeNext`)               | —                      |
-| HTTP            | Global `fetch` (Node built-in) | —                      |
-| Crypto          | `node:crypto`                  | —                      |
-| Mock server     | `node:http`                    | —                      |
+| Purpose         | Tool                           | Version                 |
+| --------------- | ------------------------------ | ----------------------- |
+| Language        | TypeScript (pinned to 6.0)     | 6.0                     |
+| Runtime         | Node.js                        | 20+ (CI: 20, 22 and 24) |
+| Package manager | pnpm                           | 10.33                   |
+| Module format   | ESM (`NodeNext`)               | —                       |
+| HTTP            | Global `fetch` (Node built-in) | —                       |
+| Crypto          | `node:crypto`                  | —                       |
+| Mock server     | `node:http`                    | —                       |
 
 Published packages have no runtime dependencies beyond `@paisakit/core`.
 

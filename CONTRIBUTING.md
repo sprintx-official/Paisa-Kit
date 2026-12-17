@@ -4,7 +4,7 @@
 
 ```
 pnpm install     # also installs the git hooks
-pnpm check       # lint, format check, typecheck, tests and spec examples
+pnpm check       # lint, format check, unused code, typecheck, tests and spec examples
 ```
 
 ## Conduct and licensing
