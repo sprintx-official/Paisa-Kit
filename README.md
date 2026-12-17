@@ -19,6 +19,7 @@ packages/
   core/          money, payment states, errors, safe HTTP, redacting logger, signatures, callback handler
   testing/       local mock payment gateway (and a reference mock provider)
 docs/adr/        decision records: why things are the way they are
+docs/known-limitations.md   shortcuts we plan to fix
 apps/            docs site and example apps (later)
 ```
 

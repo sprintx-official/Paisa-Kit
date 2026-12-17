@@ -1,0 +1,35 @@
+# Known limitations
+
+Shortcuts we took on purpose and plan to fix. Each one has a planned fix and a clear "done when", so it can be turned into an issue.
+
+## 1. Duplicate callbacks are only detected within one process
+
+Status: open. Priority: high before merchants run more than one server.
+
+**What happens.** Providers often send the same callback more than once. The shared callback handler remembers events it has already handled, so the application's `onPayment` runs once. The built-in `MemoryDedupeStore` keeps that memory in the server's RAM.
+
+**The problem.** With two or more servers, or after a restart, the memory is not shared. A repeated callback can reach another server, which handles it again. The result could be a double confirmation email or an order marked paid twice.
+
+**Today.** The handler accepts any `CallbackDedupeStore`, so a merchant can plug in their own shared store. The limitation is described in [ADR 0005](adr/0005-verified-payments-and-callback-handler.md) and in the JSDoc of `MemoryDedupeStore`.
+
+**Planned fix.** Provide a shared-store option, such as a Redis or database adapter, behind the existing `CallbackDedupeStore` interface, or document a recommended implementation.
+
+**Done when.**
+
+- A duplicate callback sent to two different server instances is handled once, shown by a test.
+- The docs tell merchants who run more than one server to use a shared store.
+
+## 2. The TLS test needs `openssl`
+
+Status: open. Priority: low.
+
+**What happens.** The test in `packages/core/test/http.test.ts` that proves the HTTP client rejects an untrusted certificate runs the `openssl` command to create a throwaway certificate each time. This keeps any private key out of the repository.
+
+**The problem.** On a machine without `openssl`, that test fails, so the full suite cannot pass. It works on Windows with Git installed and on GitHub's Ubuntu runners, so it blocks nobody today. The reasoning is in [ADR 0004](adr/0004-safe-http-client.md).
+
+**Planned fix.** Generate the self-signed certificate in Node, for example with a small test-only dependency, and keep the rule that no private key is committed.
+
+**Done when.**
+
+- The TLS test passes on a machine with no `openssl` installed.
+- The README no longer lists `openssl` as a requirement.
