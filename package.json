@@ -22,7 +22,7 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "check:release-tag": "node scripts/check-release-tag.mjs",
-    "knip": "knip",
+    "knip": "node scripts/run-knip.mjs",
     "check": "pnpm lint && pnpm format:check && pnpm knip && pnpm typecheck && pnpm test && pnpm spec:test",
     "prepare": "husky"
   },

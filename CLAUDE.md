@@ -50,7 +50,7 @@ pnpm workspaces monorepo, ESM TypeScript.
 
 - Branches: `feature/<name>` or `fix/<name>`. Never commit on `main`.
 - Commits: `type: short message` or `type(scope): short message`. Types: feature, fix, docs, style, refactor, test, chore, ci, build, perf. Lowercase, at most 60 characters, no full stop.
-- Pull requests are small (about 400 changed lines at most, one concern), need 1 approval from someone other than the author, and are merged with a merge commit for now.
+- Pull requests are small (about 400 changed lines at most, one concern), need 1 approval from someone other than the author, and need a title that follows the commit message rules. Merge commit, squash and rebase are all allowed.
 - No AI references in commit messages, PR text or code: no co-author or "generated with" lines. The hooks reject them.
 - Agents stage changes and propose the commit message. The maintainer signs and makes the commit. Never commit, push or open a PR yourself unless the user explicitly tells you to.
 

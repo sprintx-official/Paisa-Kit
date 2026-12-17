@@ -73,7 +73,7 @@ A pull request that changes published behaviour or a public API adds a changeset
 - Every pull request needs 1 approval from someone other than the author. Authors cannot approve their own pull request.
 - Reviewers use the pull request checklist. Take extra care with the safety-critical files: `packages/core/src/http.ts`, `callback.ts`, `redact.ts`, `signature.ts`, `money.ts`, everything in `spec/`, and the lint, hook and CI configuration. A change that weakens a safety rule needs an ADR.
 - Resolve every review conversation before merging.
-- Pull requests are merged with a merge commit for now, so every commit on the branch ends up on `main`. Each commit must follow the commit message rules, and CI checks all of them.
+- Merge commit, squash and rebase are all allowed. The pull request title must follow the commit message rules, because a squash merge uses it as the commit message, and every commit on the branch must follow them too. CI checks both.
 - Delete the branch after merging.
 - Repository settings that enforce this are recorded in [docs/repository-settings.md](docs/repository-settings.md).
 

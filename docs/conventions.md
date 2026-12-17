@@ -91,7 +91,7 @@ Before writing anything, check `packages/core` and existing packages. If you wri
 
 ## Pre-commit
 
-Husky checks the branch name, scans staged lines for secrets, runs ESLint and Prettier on staged files, and lints the commit message. CI repeats these checks on every pull request and also runs `knip` (unused files and exports), a full secret scan and `pnpm audit`. **Do not bypass hooks with `--no-verify`.** Fix the underlying issue.
+Husky checks the branch name, scans staged lines for secrets, runs ESLint and Prettier on staged files, and lints the commit message. CI repeats these checks on every pull request, including the pull request title and also runs `knip` (unused files and exports), a full secret scan and `pnpm audit`. **Do not bypass hooks with `--no-verify`.** Fix the underlying issue.
 
 ## Definition of done
 
