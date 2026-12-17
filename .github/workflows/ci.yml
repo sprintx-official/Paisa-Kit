@@ -22,12 +22,10 @@ jobs:
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm typecheck
-      # Runs against the local mock gateway. No real provider sandbox is needed.
       - run: pnpm test
       - run: pnpm spec:test
 
   conventions:
-    # Same rules as the local git hooks, so skipping a hook cannot get past review.
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:

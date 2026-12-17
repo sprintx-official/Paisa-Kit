@@ -4,7 +4,6 @@ coverage/
 *.tsbuildinfo
 .DS_Store
 
-# Secrets: never commit these
 .env
 .env.*
 !.env.example
@@ -13,6 +12,5 @@ coverage/
 *.p12
 *.pfx
 
-# Provider integration guides are not redistributable. Keep them out of the repo.
 *.pdf
 provider-docs/

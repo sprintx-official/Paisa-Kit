@@ -1,6 +1,3 @@
-// Commit message rules. Format: `type: short message` or `type(scope): short message`.
-// Everything lowercase, short, and no references to AI tools or agents.
-
 export const TYPES = [
   "feature",
   "fix",

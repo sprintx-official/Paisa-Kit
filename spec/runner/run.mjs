@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Usage: node spec/runner/run.mjs [specDir]
+
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runSpec } from "./lib.mjs";

@@ -1,14 +1,10 @@
 #!/usr/bin/env node
-// Checks that a branch name follows the rules: `feature/<name>` or `fix/<name>`,
-// lowercase letters, digits, dots, dashes and slashes. Direct work on main is not allowed.
-// Usage: node scripts/check-branch.mjs [branch-name]   (defaults to the current branch)
 
 import { execFileSync } from "node:child_process";
 
 const PATTERN = /^(feature|fix)\/[a-z0-9][a-z0-9._/-]*[a-z0-9]$/;
 const PROTECTED = new Set(["main", "master"]);
 
-// `symbolic-ref` also works on a new repository that has no commits yet.
 function currentBranch() {
   try {
     return execFileSync("git", ["symbolic-ref", "--short", "HEAD"], {
@@ -17,7 +13,6 @@ function currentBranch() {
       .toString()
       .trim();
   } catch {
-    // Detached HEAD happens during rebases and cherry-picks. Nothing to check there.
     return undefined;
   }
 }

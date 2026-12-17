@@ -1,7 +1,3 @@
-// Runs the language-neutral PaisaKit spec examples. Zero dependencies, Node >= 18.
-// A Python (or any other) SDK should implement the same few functions and pass the same files.
-// The format is described in spec/README.md.
-
 import { createHash, createHmac } from "node:crypto";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
@@ -24,13 +20,12 @@ function encode(buffer, encoding) {
   throw new Error(`Unsupported encoding: ${encoding}`);
 }
 
-/** Builds the string that gets signed, following a signing rule. */
 export function buildMessage(rule, fields, secret) {
   const spec = rule.message;
   const exclude = new Set(spec.exclude ?? []);
   let names = Array.isArray(spec.fields)
     ? [...spec.fields]
-    : Object.keys(fields).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)); // "sorted": byte order of the name
+    : Object.keys(fields).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   names = names.filter((name) => !exclude.has(name));
   if (spec.skipEmpty) names = names.filter((name) => (fields[name] ?? "") !== "");
   const parts = names.map((name) =>
@@ -46,7 +41,6 @@ export function computeSignature(rule, fields, secret) {
   return { message, signature: encode(digest(rule.algorithm, key, message), rule.encoding) };
 }
 
-/** Parses a decimal amount without ever using floats. Returns the minor-unit integer string. */
 export function parseAmount(input, exponent = 2) {
   const match = new RegExp(`^(\\d+)(?:\\.(\\d{1,${exponent}}))?$`).exec(String(input).trim());
   if (!match) throw new Error("invalid amount");
@@ -106,7 +100,6 @@ function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
 }
 
-/** Runs every vector under `<specDir>/providers/*`. Returns one result per vector. */
 export function runSpec(specDir) {
   const results = [];
   const providersDir = join(specDir, "providers");
