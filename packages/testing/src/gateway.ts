@@ -3,15 +3,6 @@ import type { AddressInfo } from "node:net";
 import type { Socket } from "node:net";
 import { hmac, Money } from "@paisakit/core";
 
-/**
- * A fake provider server that runs on localhost, so payments can be tested without a real
- * sandbox and CI can run on every PR. It follows the fictional `example` provider in
- * `spec/providers/example` (same fields and signing rule).
- *
- * Outcomes are chosen per order, per request (header `x-mock-scenario` or body `scenario`),
- * or as a default for the whole gateway.
- */
-
 export const MOCK_SCENARIOS = [
   "success",
   "failure",
@@ -21,11 +12,17 @@ export const MOCK_SCENARIOS = [
   "duplicate_callback",
 ] as const;
 
+/** An outcome the mock gateway can produce. */
 export type MockScenario = (typeof MOCK_SCENARIOS)[number];
 
 export const DEFAULT_MOCK_SECRET = "mock-gateway-secret-not-real";
 
-/** Signs fields with the `example` provider's callback rule (sorted values, `&`, HMAC-SHA256, upper hex). */
+/**
+ * Signs fields with the `example` provider's callback rule: sorted values joined with `&`, HMAC-SHA256, upper-case hex.
+ * @param fields - The fields to sign. `hash` and empty values are left out.
+ * @param secret - The gateway secret.
+ * @returns The signature.
+ */
 export function signMockFields(fields: Record<string, string>, secret: string): string {
   const message = Object.keys(fields)
     .filter((name) => name !== "hash" && (fields[name] ?? "") !== "")
@@ -35,6 +32,7 @@ export function signMockFields(fields: Record<string, string>, secret: string): 
   return hmac("sha256", secret, message, "hex-upper");
 }
 
+/** An order known to the mock gateway. */
 export interface MockOrder {
   orderId: string;
   amount: string;
@@ -43,6 +41,7 @@ export interface MockOrder {
   transactionId: string;
 }
 
+/** A request the mock gateway received. */
 export interface RecordedRequest {
   method: string;
   path: string;
@@ -50,6 +49,7 @@ export interface RecordedRequest {
   scenario: MockScenario | undefined;
 }
 
+/** One callback the mock gateway sent to the merchant. */
 export interface CallbackDelivery {
   /** HTTP status the merchant's callback endpoint answered with. */
   status: number;
@@ -57,27 +57,26 @@ export interface CallbackDelivery {
   fields: Record<string, string>;
 }
 
+/** Options for createMockGateway. */
 export interface MockGatewayOptions {
   secret?: string;
   defaultScenario?: MockScenario;
-  /** 0 picks a free port. */
+  /** Port to listen on. 0 picks a free port. */
   port?: number;
 }
 
+/** A running mock gateway and the controls to drive it from a test. */
 export interface MockGateway {
-  /** Base URL, e.g. `http://127.0.0.1:41233`. */
+  /** Base URL, for example `http://127.0.0.1:41233`. */
   readonly url: string;
   readonly secret: string;
   /** Every request the gateway has received. */
   readonly requests: readonly RecordedRequest[];
   setDefaultScenario(scenario: MockScenario): void;
   setScenario(orderId: string, scenario: MockScenario): void;
-  /** Number of charge requests received (for "never retried" assertions). */
+  /** Number of charge requests received, for asserting that a charge is never retried. */
   chargeCount(orderId?: string): number;
-  /**
-   * Simulates the provider calling the merchant's callback URL. Sends the callback once, or
-   * twice for `duplicate_callback`. Sends nothing for `timeout` (the customer never came back).
-   */
+  /** Simulates the provider calling the merchant's callback URL. Sends the callback once, twice for `duplicate_callback`, and not at all for `timeout`. */
   sendCallback(orderId: string, callbackUrl?: string): Promise<CallbackDelivery[]>;
   /** The signed fields the provider would send for this order's current scenario. */
   callbackFields(orderId: string): Record<string, string>;
@@ -89,6 +88,11 @@ function isScenario(value: unknown): value is MockScenario {
   return typeof value === "string" && (MOCK_SCENARIOS as readonly string[]).includes(value);
 }
 
+/**
+ * Starts a fake provider server on localhost. The outcome is chosen per request (header `x-mock-scenario` or body `scenario`), per order, or as a default for the whole gateway.
+ * @param options - The secret, default scenario and port.
+ * @returns The running gateway. Call `close()` when done.
+ */
 export async function createMockGateway(options: MockGatewayOptions = {}): Promise<MockGateway> {
   const secret = options.secret ?? DEFAULT_MOCK_SECRET;
   let defaultScenario: MockScenario = options.defaultScenario ?? "success";
@@ -117,7 +121,7 @@ export async function createMockGateway(options: MockGatewayOptions = {}): Promi
         base["transactionId"] = order.transactionId;
     }
     const hash = signMockFields(base, secret);
-    // A tampered hash keeps the right shape but cannot match.
+
     base["hash"] =
       scenario === "tampered_hash" ? `${hash.slice(0, -1)}${hash.endsWith("0") ? "1" : "0"}` : hash;
     return base;
@@ -160,7 +164,7 @@ export async function createMockGateway(options: MockGatewayOptions = {}): Promi
   };
 
   const respondWithOutcome = (res: ServerResponse, order: MockOrder, scenario: MockScenario) => {
-    if (scenario === "timeout") return; // never answer; the client's timeout fires
+    if (scenario === "timeout") return;
     json(res, 200, outcomeFields(order, scenario));
   };
 

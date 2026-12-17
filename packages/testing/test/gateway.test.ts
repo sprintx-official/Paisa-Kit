@@ -21,7 +21,7 @@ let handlerImpl: (
 
 beforeAll(async () => {
   gateway = await createMockGateway();
-  // A tiny stand-in for the merchant's callback endpoint (what an adapter would provide).
+
   merchant = createServer((req, res) => {
     const chunks: Buffer[] = [];
     req.on("data", (c: Buffer) => chunks.push(c));
@@ -147,7 +147,6 @@ describe("mock gateway: every outcome can be triggered from a test", () => {
   });
 
   it("signs with the documented rule", () => {
-    // Same values as spec/providers/example/vectors/signature.json
     expect(
       signMockFields(
         {

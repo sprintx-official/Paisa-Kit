@@ -16,6 +16,7 @@ import {
 } from "@paisakit/core";
 import { signMockFields } from "./gateway.js";
 
+/** Options for createMockProvider. */
 export interface MockProviderOptions {
   /** The mock gateway's `url`. */
   baseUrl: string;
@@ -32,9 +33,9 @@ const STATUS_MAP: Record<string, PaymentStatus> = {
 };
 
 /**
- * A reference provider built only on `@paisakit/core`, talking to the mock gateway. It shows
- * how a real provider module follows the core rules (verified results only, timeout is pending,
- * no retries), and lets adapters and the callback handler be tested end to end.
+ * Creates a reference provider built only on `@paisakit/core` that talks to the mock gateway. It shows how a real provider module follows the core rules.
+ * @param options - The gateway URL and secret, and optional callback URL and timeout.
+ * @returns The mock provider.
  */
 export function createMockProvider(options: MockProviderOptions): PaymentProvider {
   const http = new HttpClient({ environment: "sandbox", timeoutMs: options.timeoutMs ?? 2_000 });
@@ -119,7 +120,6 @@ export function createMockProvider(options: MockProviderOptions): PaymentProvide
     },
 
     async payWithWallet(input: WalletPaymentInput): Promise<PaymentResult> {
-      // One attempt only. A timeout becomes "pending"; the SDK never sends a second charge.
       const result = await http.request({
         method: "POST",
         url: `${options.baseUrl}/api/charge`,
