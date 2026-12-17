@@ -17,7 +17,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:branch": "node scripts/check-branch.mjs",
-    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm spec:test",
+    "check:secrets": "node scripts/check-secrets.mjs --all",
+    "check:audit": "pnpm audit --audit-level=high",
+    "knip": "knip",
+    "check": "pnpm lint && pnpm format:check && pnpm knip && pnpm typecheck && pnpm test && pnpm spec:test",
     "prepare": "husky"
   },
   "lint-staged": {
@@ -36,6 +39,7 @@
     "eslint-plugin-jsdoc": "^65.8.5",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
+    "knip": "^6.56.2",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",
     "typescript": "^6.0.3",

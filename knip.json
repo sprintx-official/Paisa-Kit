@@ -1,0 +1,14 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": ["spec/runner/lib.d.mts"],
+  "ignoreBinaries": ["openssl"],
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/**/*.{js,mjs}", "spec/runner/*.mjs"],
+      "project": ["scripts/**/*.{js,mjs}", "spec/runner/*.{mjs,mts}"]
+    },
+    "packages/*": {
+      "project": ["src/**/*.ts"]
+    }
+  }
+}
