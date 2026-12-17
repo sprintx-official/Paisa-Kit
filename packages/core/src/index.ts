@@ -41,3 +41,11 @@ export type {
   HttpResponse,
   HttpResult,
 } from "./http.js";
+
+export { MemoryDedupeStore, createCallbackHandler, parseBody } from "./callback.js";
+export type {
+  CallbackDedupeStore,
+  CallbackHandler,
+  CallbackHandlerOptions,
+  CallbackResponse,
+} from "./callback.js";
