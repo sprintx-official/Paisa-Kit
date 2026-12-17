@@ -22,17 +22,7 @@ Developers who integrate payments with their own merchant accounts, mostly in Ja
 | Core      | One shared interface, payment states, errors  |
 | Testing   | A local mock gateway and automated test suite |
 
-Each provider supports what its own API allows:
-
-| Feature               | JazzCash | Easypaisa  | UBL                        |
-| --------------------- | -------- | ---------- | -------------------------- |
-| Hosted checkout       | Yes      | Yes        | Yes                        |
-| Payment verification  | Yes      | Yes        | Yes                        |
-| Payment status check  | Yes      | Yes        | Where the bank supports it |
-| Direct wallet payment | Yes      | Yes        | Not applicable             |
-| Refund                | Yes      | If offered | If the bank enables it     |
-
-Features a provider does not offer are not faked. The SDK reports what each provider can do.
+Each provider supports what its own API allows: hosted checkout, payment verification, status checks, direct wallet payments (wallet providers only) and refunds. Features a provider does not offer are not faked. The SDK reports what each provider can do.
 
 ## Later
 

@@ -10,7 +10,7 @@ Next.js and NestJS adapters must behave identically, and providers retry callbac
 ## Decision
 
 - `VerifiedPayment` is the only type the application is handed. A provider module returns it only
-  after its own verification method (signed hash, finalization call or status check).
+  after its own verification method.
 - `verifyCallback` throws `SIGNATURE_INVALID` for a bad signature. The shared handler answers 400
   and never calls the application.
 - The handler also refuses a result that is not marked verified, as a second line of defence

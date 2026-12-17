@@ -4,8 +4,8 @@ A checklist for every provider package (`jazzcash`, `easypaisa`, `ubl`, later `h
 
 ## 0. Before you start
 
-- Check the open items in the SRS and `docs/known-limitations.md`. Missing guides, URLs, signing versions and sharing limits block the details that depend on them.
-- Confirm you may publish the integration details (NDA or sharing limits).
+- Check `docs/known-limitations.md` and ask the maintainers about unconfirmed provider details. Missing guide details block the parts that depend on them.
+- Confirm the provider's terms allow publishing the integration details.
 - Provider PDFs stay outside the repository. Write everything in our own words.
 - Never copy sample code from a provider guide. Never copy insecure habits, such as turning off certificate checks.
 

@@ -16,7 +16,7 @@ pull request without real provider sandboxes.
   the same vectors.
 - "Sorted" fields are ordered by the byte value of the field name.
 - The first provider in the spec is a fictional `example` provider, because real provider
-  details are not confirmed yet (see the open items in the SRS).
+  details are added provider by provider once they are confirmed.
 - `@paisakit/testing` provides a local fake provider server that follows the `example` provider.
   It can return success, failure, cancel, timeout, a tampered hash and a duplicate callback.
 - A timeout scenario never answers, so the client's own timeout is what fires.

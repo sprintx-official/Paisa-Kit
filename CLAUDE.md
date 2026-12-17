@@ -6,7 +6,7 @@ Longer reference: `docs/conventions.md`, `docs/techstack.md`, `docs/adr/` (why d
 
 ## Scope
 
-- **Phase 1** (release ready 26 Dec 2026): JazzCash, Easypaisa, UBL; Express.js, Next.js and NestJS adapters; public docs.
+- **Phase 1**: JazzCash, Easypaisa, UBL; Express.js, Next.js and NestJS adapters; public docs.
 - **Phase 2**: MCP server, Python SDK (FastAPI, Django, Flask), HBL. Later: WordPress and Shopify plugins.
 - **Out of scope**: recurring payments, direct card entry, a separate React package, any hosted service. Do not build these.
 - Stay inside the scope. If a request goes beyond it, say so and ask.
@@ -38,7 +38,7 @@ pnpm workspaces monorepo, ESM TypeScript.
 - No commented-out code. No `console.log`: use the logger from `@paisakit/core`.
 - No `any`, no `!` non-null assertions, no `@ts-` comments.
 - No new dependencies without asking the user first. Check the package's socket.dev risk score.
-- Never invent provider details (URLs, field names, signing order, response codes). If the guide or sample is missing, stop and ask. Open items are listed in `docs/known-limitations.md` and the SRS.
+- Never invent provider details (URLs, field names, signing order, response codes). If the guide or sample is missing, stop and ask. Unconfirmed details are tracked by the maintainers.
 - Never copy provider PDFs, sample code or text into the repo. Write specs and docs in our own words. Never copy the insecure habits of provider samples (for example disabling certificate checks).
 - Real secrets, merchant ids and CNIC or mobile numbers never appear in code, tests, logs, fixtures or commits. Use fictional values.
 - Do not weaken the safety rules without asking and writing an ADR: TLS checking always on, timeout means `pending`, no automatic retry of a charge or refund, only verified payments are handed to the app, amounts are integer paisa, redaction before logging.

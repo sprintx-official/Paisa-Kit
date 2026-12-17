@@ -29,7 +29,7 @@ Every provider package exposes one factory that returns a `PaymentProvider` from
 - **Spec first.** Write `spec/providers/<id>/provider.json` and signature and amount vectors before the code. Take example values from sandbox results and replace real ids and secrets with fictional ones.
 - **Config** is validated up front and `environment` defaults to sandbox. Merchant keys come from the caller and are never logged.
 - **One attempt.** Charges and refunds are sent once. A timeout becomes status `pending`. Never retry automatically.
-- **Verification.** `verifyCallback` returns a `VerifiedPayment` only after the provider's own verification method (signed hash, finalization call or status check). A bad signature throws `SIGNATURE_INVALID`.
+- **Verification.** `verifyCallback` returns a `VerifiedPayment` only after the provider's own verification method. A bad signature throws `SIGNATURE_INVALID`.
 - **Capabilities.** Set `capabilities` honestly and leave unsupported operations undefined. Do not fake a feature a provider lacks.
 - **Amounts** use `Money` and its `toMinorString()` or `toDecimalString()`. No floats.
 - **Signatures** use `hmac`, `hash` and `safeEqual` from core. Never compare signatures with `===`.

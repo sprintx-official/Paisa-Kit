@@ -48,7 +48,7 @@ export interface PaymentResult {
   message?: string;
 }
 
-/** A result the SDK confirmed with the provider (signature check, status query or finalization call). Only this type may be used to mark an order paid. */
+/** A result the SDK confirmed with the provider. Only this type may be used to mark an order paid. */
 export interface VerifiedPayment extends PaymentResult {
   verified: true;
 }

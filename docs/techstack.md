@@ -56,13 +56,9 @@ TypeScript is pinned to 6.0 because `typescript-eslint` does not support 7 yet.
 
 ## Providers (Phase 1)
 
-| Provider  | Hosted checkout | Verification      | Status check                         | Direct wallet  | Refund                               |
-| --------- | --------------- | ----------------- | ------------------------------------ | -------------- | ------------------------------------ |
-| JazzCash  | Yes             | Signed hash       | Yes                                  | Yes            | Yes                                  |
-| Easypaisa | Yes             | Finalization call | Yes                                  | Yes            | Only if the guide has it             |
-| UBL       | Yes             | Status check      | Needs the Query Transaction document | Not applicable | Needs bank approval, original amount |
+JazzCash, Easypaisa and UBL. Each provider package supports what its own API allows: hosted checkout, payment verification, status checks, direct wallet payments (wallet providers only) and refunds. Capabilities are declared per provider in code and are never faked.
 
-Open items that block details (guides, URLs, RSA version, NDA limits) are tracked in the SRS. Do not guess them.
+Provider details that are not confirmed are tracked by the maintainers. Do not guess them.
 
 ## Framework adapters (Phase 1)
 

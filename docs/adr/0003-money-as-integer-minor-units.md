@@ -5,7 +5,7 @@ Status: accepted
 ## Context
 
 The SRS requires amounts to be converted to each provider's format without rounding errors.
-Providers disagree on format: some want paisa as an integer, others a decimal rupee string.
+Provider APIs can expect different amount formats, such as whole paisa or a decimal string.
 
 ## Decision
 
@@ -14,8 +14,8 @@ Providers disagree on format: some want paisa as an integer, others a decimal ru
   precision, negatives, exponents and float noise such as `0.30000000000000004` are rejected,
   never rounded.
 - Amounts are never negative. Subtracting more than is held is an error.
-- Only PKR is supported. UBL's guide examples use AED, which is an open item in the SRS, so no
-  other currency is added until it is confirmed.
+- Only PKR is supported. Another currency is added only when a provider needs it and its
+  details are confirmed.
 - Each provider module asks `Money` for the format it needs (`toMinorString`, `toDecimalString`).
 
 ## Consequences

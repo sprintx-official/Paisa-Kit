@@ -4,9 +4,8 @@ Status: accepted
 
 ## Context
 
-The SRS requires certificate checking to be always on (HBL's PHP sample turns it off in live mode
-and must not be copied), an unknown result to be "pending", and no automatic repeat of a charge or
-refund.
+The SRS requires certificate checking to be always on (example code that turns it off must never
+be copied), an unknown result to be "pending", and no automatic repeat of a charge or refund.
 
 ## Decision
 
