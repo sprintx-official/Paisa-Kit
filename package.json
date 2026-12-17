@@ -19,6 +19,9 @@
     "check:branch": "node scripts/check-branch.mjs",
     "check:secrets": "node scripts/check-secrets.mjs --all",
     "check:audit": "pnpm audit --audit-level=high",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "check:release-tag": "node scripts/check-release-tag.mjs",
     "knip": "knip",
     "check": "pnpm lint && pnpm format:check && pnpm knip && pnpm typecheck && pnpm test && pnpm spec:test",
     "prepare": "husky"
@@ -31,6 +34,7 @@
     "*.{json,md,yml,yaml}": "prettier --write"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.2.0",
     "@commitlint/cli": "^21.3.0",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
