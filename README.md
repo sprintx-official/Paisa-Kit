@@ -18,6 +18,7 @@ spec/            language-neutral provider fields, signing rules and test exampl
 packages/
   core/          money, payment states, errors, safe HTTP, redacting logger, signatures, callback handler
   testing/       local mock payment gateway (and a reference mock provider)
+docs/adr/        decision records: why things are the way they are
 apps/            docs site and example apps (later)
 ```
 

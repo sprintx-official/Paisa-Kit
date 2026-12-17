@@ -40,6 +40,16 @@ docs: explain spec format
 
 CI runs the same checks on every pull request, so skipping a hook locally does not get past review.
 
+## Comments and documentation
+
+Code comments are not allowed (`//` and `/* */`), in source, tests, scripts and configs. ESLint fails on them. See [ADR 0001](docs/adr/0001-comments-policy.md).
+
+- A comment that repeats the code or is out of date: delete it.
+- A comment that excuses a hacky implementation: delete it and file an issue to fix the implementation.
+- A comment that records an important, non-obvious decision: write an ADR in `docs/adr` instead.
+
+JSDoc (`/** */`) is required on everything exported from `packages/*/src` (functions, classes, methods, interfaces, type aliases) and is allowed only there. Write what a caller needs: a description, a `@param` for each parameter, `@returns`, and `@throws` when it can throw. Do not write types in JSDoc, TypeScript already has them.
+
 ## Code style
 
 - Prettier formats everything. Run `pnpm format` to fix files.
