@@ -25,3 +25,19 @@ export type {
   VerifiedPayment,
   WalletPaymentInput,
 } from "./types.js";
+
+export { REDACTED, maskDigits, redact, redactString } from "./redact.js";
+export { createLogger, noopLogger } from "./logger.js";
+export type { LogEntry, LogLevel, Logger, LoggerOptions } from "./logger.js";
+
+export { hash, hmac, safeEqual } from "./signature.js";
+export type { DigestEncoding, HashAlgorithm } from "./signature.js";
+
+export { DEFAULT_TIMEOUT_MS, HttpClient } from "./http.js";
+export type {
+  HttpClientOptions,
+  HttpPending,
+  HttpRequest,
+  HttpResponse,
+  HttpResult,
+} from "./http.js";
