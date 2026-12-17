@@ -1,0 +1,71 @@
+name: Bug report
+description: Something does not work as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not use this form for security problems, see SECURITY.md instead.
+        Never paste merchant keys, passwords, tokens, CNIC or mobile numbers. Mask them first.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - core
+        - jazzcash
+        - easypaisa
+        - ubl
+        - express adapter
+        - next adapter
+        - nestjs adapter
+        - testing (mock gateway)
+        - spec
+        - docs
+        - other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: PaisaKit version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Node.js version and framework
+      placeholder: "Node 22, Express 5"
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - sandbox
+        - production
+        - mock gateway
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you expect, and what did you get instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest code or request that shows the problem. Use fictional values.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error output
+      description: PaisaKit redacts secrets in its own logs, but check before pasting.
+      render: text

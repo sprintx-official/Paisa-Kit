@@ -7,6 +7,14 @@ pnpm install     # also installs the git hooks
 pnpm check       # lint, format check, typecheck, tests and spec examples
 ```
 
+## Conduct and licensing
+
+Everyone follows the [Code of Conduct](CODE_OF_CONDUCT.md). By contributing you agree that your contribution is licensed under the project's [MIT License](LICENSE), and that you have the right to submit it. Do not contribute code or text copied from provider guides or from code you may not relicense.
+
+## Issues
+
+Use the issue templates. Report security problems privately, never as an issue, see [SECURITY.md](SECURITY.md). Never paste merchant keys, passwords, tokens, CNIC or mobile numbers.
+
 ## Branches
 
 You cannot commit directly to `main`. Work on a branch named:

@@ -1,0 +1,43 @@
+name: Feature or provider request
+description: Suggest a feature, a provider feature or a framework adapter
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read docs/scope.md first. Recurring payments, direct card entry, a separate React package and a hosted service are not planned.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of request is this
+      options:
+        - provider feature
+        - new provider
+        - framework adapter
+        - core or developer experience
+        - docs
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that PaisaKit does not support?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: How it could work. For a provider request, name the feature and the provider API it uses, in your own words.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Checks
+      options:
+        - label: It does not need provider documents to be copied into this repository
+          required: true
+        - label: It does not weaken a safety rule (TLS checking, pending on timeout, no automatic retry, verified payments only)
+          required: true

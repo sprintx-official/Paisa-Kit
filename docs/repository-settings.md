@@ -25,6 +25,10 @@ Settings a repository admin applies on GitHub so the rules in `CONTRIBUTING.md` 
 - Enable Dependabot alerts and security updates.
 - Enable secret scanning and push protection.
 
+## Labels
+
+Create these labels so the issue templates can apply them: `bug`, `enhancement`, `provider`, `adapter`, `docs`, `good first issue` and `help wanted`. Keep the list short.
+
 ## Review ownership
 
 - When a `CODEOWNERS` file exists, request review from code owners automatically.
