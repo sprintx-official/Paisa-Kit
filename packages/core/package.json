@@ -13,10 +13,11 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/**/*.map"
   ],
   "engines": {
-    "node": ">=18.17"
+    "node": ">=20"
   },
   "publishConfig": {
     "access": "public"
