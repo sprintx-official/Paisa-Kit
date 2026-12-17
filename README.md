@@ -20,6 +20,7 @@ packages/
   testing/       local mock payment gateway (and a reference mock provider)
 docs/adr/        decision records: why things are the way they are
 docs/known-limitations.md   shortcuts we plan to fix
+docs/scope.md    what PaisaKit covers and what it does not
 apps/            docs site and example apps (later)
 ```
 

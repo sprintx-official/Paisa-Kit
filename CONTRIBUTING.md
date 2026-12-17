@@ -54,6 +54,17 @@ JSDoc (`/** */`) is required on everything exported from `packages/*/src` (funct
 
 Fill in the checklist in the pull request template. Provider changes need sandbox evidence. Adding a provider: follow [docs/providers/adding-a-provider.md](docs/providers/adding-a-provider.md). Security problems go through [SECURITY.md](SECURITY.md), never a public issue.
 
+## Reviews and merging
+
+- One concern per pull request. Keep it under about 400 changed lines, not counting the lockfile. Split bigger work into several pull requests.
+- CI must be green before review starts.
+- Every pull request needs 1 approval from someone other than the author. Authors cannot approve their own pull request.
+- Reviewers use the pull request checklist. Take extra care with the safety-critical files: `packages/core/src/http.ts`, `callback.ts`, `redact.ts`, `signature.ts`, `money.ts`, everything in `spec/`, and the lint, hook and CI configuration. A change that weakens a safety rule needs an ADR.
+- Resolve every review conversation before merging.
+- Pull requests are merged with a merge commit for now, so every commit on the branch ends up on `main`. Each commit must follow the commit message rules, and CI checks all of them.
+- Delete the branch after merging.
+- Repository settings that enforce this are recorded in [docs/repository-settings.md](docs/repository-settings.md).
+
 ## Code style
 
 - Prettier formats everything. Run `pnpm format` to fix files.
