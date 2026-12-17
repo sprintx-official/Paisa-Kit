@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "sourceMap": false,
+    "noEmit": true,
+    "paths": {
+      "@paisakit/core": ["./packages/core/src/index.ts"],
+      "@paisakit/testing": ["./packages/testing/src/index.ts"]
+    }
+  },
+  "include": ["packages/*/src", "packages/*/test", "spec/runner/*.d.mts"]
+}
