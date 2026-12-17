@@ -48,4 +48,5 @@ export type {
   CallbackHandler,
   CallbackHandlerOptions,
   CallbackResponse,
+  MemoryDedupeStoreOptions,
 } from "./callback.js";

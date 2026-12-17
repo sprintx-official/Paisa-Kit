@@ -1,7 +1,9 @@
 import { redact, redactString } from "./redact.js";
 
+/** The lowest level written. `silent` writes nothing. */
 export type LogLevel = "debug" | "info" | "warn" | "error" | "silent";
 
+/** One log line, after redaction. */
 export interface LogEntry {
   level: Exclude<LogLevel, "silent">;
   time: string;
@@ -9,6 +11,7 @@ export interface LogEntry {
   context?: Record<string, unknown>;
 }
 
+/** Logger used across PaisaKit. */
 export interface Logger {
   debug(message: string, context?: Record<string, unknown>): void;
   info(message: string, context?: Record<string, unknown>): void;
@@ -16,12 +19,10 @@ export interface Logger {
   error(message: string, context?: Record<string, unknown>): void;
 }
 
+/** Options for createLogger. */
 export interface LoggerOptions {
   level?: LogLevel;
-  /**
-   * Receives entries that are already redacted. The default writes one JSON line
-   * per entry to stderr. A custom sink can never see raw secrets.
-   */
+  /** Receives entries that are already redacted. Writes one JSON line per entry to stderr when not set. */
   sink?: (entry: LogEntry) => void;
 }
 
@@ -31,7 +32,11 @@ function defaultSink(entry: LogEntry): void {
   process.stderr.write(`${JSON.stringify(entry)}\n`);
 }
 
-/** A logger that hides keys, passwords, CNIC and mobile numbers before anything is written. */
+/**
+ * Creates a logger that hides keys, passwords, CNIC and mobile numbers before anything is written.
+ * @param options - The level and an optional sink.
+ * @returns The logger.
+ */
 export function createLogger(options: LoggerOptions = {}): Logger {
   const threshold = ORDER[options.level ?? "info"];
   const sink = options.sink ?? defaultSink;

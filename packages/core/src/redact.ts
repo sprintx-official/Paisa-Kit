@@ -1,11 +1,3 @@
-/**
- * Redaction for logs. Two layers:
- * 1. By field name: anything that looks like a key, password, token, salt, hash or
- *    signature is replaced; mobile and CNIC fields are masked.
- * 2. By value: CNIC and Pakistani mobile numbers, and `name=value` secrets, are
- *    found inside free text such as error messages and URLs.
- */
-
 export const REDACTED = "[REDACTED]";
 
 const SECRET_KEY =
@@ -19,14 +11,23 @@ const BEARER = /\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]+/gi;
 const NAMED_SECRET =
   /\b([\w.-]*(?:secret|passw|pwd|token|key|salt|hash|signature|authorization)[\w.-]*)(\s*[=:]\s*)("[^"]*"|'[^']*'|[^\s&,;]+)/gi;
 
-/** Replaces every digit except the last four with `*`, keeping separators. */
+/**
+ * Replaces every digit except the last few with `*`, keeping separators.
+ * @param value - The text holding the number.
+ * @param keep - How many trailing digits stay visible, 4 by default.
+ * @returns The masked text.
+ */
 export function maskDigits(value: string, keep = 4): string {
   const total = (value.match(/\d/g) ?? []).length;
   let seen = 0;
   return value.replace(/\d/g, (digit) => (++seen > total - keep ? digit : "*"));
 }
 
-/** Redacts secrets and personal data inside free text. */
+/**
+ * Hides secrets and personal data found inside free text: CNIC and mobile numbers, `name=value` secrets and bearer tokens.
+ * @param text - Free text such as an error message or URL.
+ * @returns The text with sensitive parts masked or replaced.
+ */
 export function redactString(text: string): string {
   return text
     .replace(BEARER, "$1 [REDACTED]")
@@ -38,8 +39,7 @@ export function redactString(text: string): string {
 
 const MAX_DEPTH = 8;
 
-/** Returns a deep, JSON-safe copy of `value` with secrets and personal data removed. */
-export function redact(
+function redactValue(
   value: unknown,
   key?: string,
   depth = 0,
@@ -76,27 +76,36 @@ export function redact(
         name: object.name,
         message: redactString(object.message),
         ...(object.stack ? { stack: redactString(object.stack) } : {}),
-        ...("code" in object ? { code: redact((object as { code: unknown }).code) } : {}),
+        ...("code" in object ? { code: redactValue((object as { code: unknown }).code) } : {}),
       };
     }
     if (typeof Buffer !== "undefined" && Buffer.isBuffer(object)) return "[Buffer]";
     if (object instanceof URLSearchParams) {
-      return redact(Object.fromEntries(object), undefined, depth + 1, seen);
+      return redactValue(Object.fromEntries(object), undefined, depth + 1, seen);
     }
     if (Array.isArray(object)) {
-      return object.map((item) => redact(item, undefined, depth + 1, seen));
+      return object.map((item) => redactValue(item, undefined, depth + 1, seen));
     }
-    // Objects with their own JSON form (for example Money) are redacted through it.
+
     const withJson = object as { toJSON?: () => unknown };
     if (typeof withJson.toJSON === "function") {
-      return redact(withJson.toJSON(), undefined, depth + 1, seen);
+      return redactValue(withJson.toJSON(), undefined, depth + 1, seen);
     }
     const out: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(object)) {
-      out[k] = redact(v, k, depth + 1, seen);
+      out[k] = redactValue(v, k, depth + 1, seen);
     }
     return out;
   } finally {
     seen.delete(object);
   }
+}
+
+/**
+ * Returns a deep, JSON-safe copy of a value with secrets and personal data removed, by field name and by content.
+ * @param value - Any value, such as a log context.
+ * @returns The redacted copy.
+ */
+export function redact(value: unknown): unknown {
+  return redactValue(value);
 }

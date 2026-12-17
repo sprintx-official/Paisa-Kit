@@ -2,47 +2,49 @@ import { PaisaKitError } from "./errors.js";
 import { noopLogger, type Logger } from "./logger.js";
 import type { CallbackInput, CallbackRequest, PaymentProvider, VerifiedPayment } from "./types.js";
 
-/**
- * The shared callback handler. The Express, Next.js and NestJS adapters only translate
- * their request into `CallbackInput` and the result back into a response; all the
- * rules live here.
- *
- * Rules:
- * - The app's `onPayment` runs only for a result the provider module has verified
- *   (`provider.verifyCallback`). Nothing in the raw request is trusted.
- * - A bad signature gets 400 and `onPayment` is never called.
- * - The same verified event is delivered to `onPayment` once. A repeat gets 200
- *   without calling it again.
- * - If `onPayment` throws, the event is released and the handler answers 500, so the
- *   provider can deliver it again.
- * - Nothing from the request body is written to logs.
- */
-
+/** The HTTP response an adapter sends back to the provider. */
 export interface CallbackResponse {
   status: number;
   headers: Record<string, string>;
   body: string;
 }
 
-/** Remembers which events were already handled. Use a shared store if you run several servers. */
+/** Remembers which callback events were already handled. Provide a shared implementation when more than one server receives callbacks. */
 export interface CallbackDedupeStore {
-  /** Returns true if this caller now owns the key, false if it was already claimed. */
+  /** Returns true if the caller now owns the key, false if it was already claimed. */
   claim(key: string): Promise<boolean> | boolean;
-  /** Frees a key so the event can be handled again (used when the app handler failed). */
+  /** Frees a key so the event can be handled again. */
   release(key: string): Promise<void> | void;
 }
 
-/** In-memory store. Fine for one process; use your own store for many. */
+/** Options for MemoryDedupeStore. */
+export interface MemoryDedupeStoreOptions {
+  /** How long a key is remembered, in milliseconds. 24 hours when not set. */
+  ttlMs?: number;
+  /** The most keys kept. 10000 when not set. */
+  maxEntries?: number;
+}
+
+/** In-memory duplicate store for a single process. */
 export class MemoryDedupeStore implements CallbackDedupeStore {
   readonly #seen = new Map<string, number>();
   readonly #ttlMs: number;
   readonly #max: number;
 
-  constructor(options: { ttlMs?: number; maxEntries?: number } = {}) {
+  /**
+   * Creates the store.
+   * @param options - Expiry time and the most keys kept.
+   */
+  constructor(options: MemoryDedupeStoreOptions = {}) {
     this.#ttlMs = options.ttlMs ?? 24 * 60 * 60 * 1000;
     this.#max = options.maxEntries ?? 10_000;
   }
 
+  /**
+   * Claims a key unless it is already claimed and not expired.
+   * @param key - The event key.
+   * @returns True if the key was free and is now claimed.
+   */
   claim(key: string): boolean {
     const now = Date.now();
     const expires = this.#seen.get(key);
@@ -60,22 +62,25 @@ export class MemoryDedupeStore implements CallbackDedupeStore {
     return true;
   }
 
+  /**
+   * Frees a key.
+   * @param key - The event key.
+   */
   release(key: string): void {
     this.#seen.delete(key);
   }
 }
 
+/** Settings for createCallbackHandler. */
 export interface CallbackHandlerOptions {
   provider: PaymentProvider;
-  /**
-   * Called once per verified event. Check `payment.status === "paid"` before
-   * marking an order paid. Other statuses (pending, failed, cancelled) arrive here too.
-   */
+  /** Called once per verified event. Check that `payment.status` is `paid` before marking an order paid; pending, failed and cancelled events arrive here too. */
   onPayment: (payment: VerifiedPayment) => void | Promise<void>;
   store?: CallbackDedupeStore;
   logger?: Logger;
 }
 
+/** Handles one callback request from an adapter and returns the response to send. */
 export type CallbackHandler = (input: CallbackInput) => Promise<CallbackResponse>;
 
 const JSON_HEADERS = { "content-type": "application/json" };
@@ -84,6 +89,12 @@ function reply(status: number, state: string): CallbackResponse {
   return { status, headers: { ...JSON_HEADERS }, body: JSON.stringify({ status: state }) };
 }
 
+/**
+ * Creates the shared callback handler used by the framework adapters.
+ * The application's `onPayment` runs only for results the provider module verified. A bad signature gets 400, a repeated event is handled once, and a failing `onPayment` gets 500 so the provider delivers the event again.
+ * @param options - The provider, the application's `onPayment`, and an optional duplicate store and logger.
+ * @returns A function that takes the adapter's callback input and returns the response to send.
+ */
 export function createCallbackHandler(options: CallbackHandlerOptions): CallbackHandler {
   const { provider, onPayment } = options;
   const store = options.store ?? new MemoryDedupeStore();
@@ -118,7 +129,6 @@ export function createCallbackHandler(options: CallbackHandlerOptions): Callback
       return reply(500, "error");
     }
 
-    // Defence in depth: a provider module must only return verified results.
     if ((payment as { verified?: unknown }).verified !== true) {
       logger.error("provider returned an unverified result", { provider: provider.id });
       return reply(500, "error");
@@ -149,7 +159,12 @@ function header(headers: CallbackInput["headers"], name: string): string {
   return (Array.isArray(value) ? value[0] : value) ?? "";
 }
 
-/** Parses a form or JSON body into flat string fields. Query fields are used for GET callbacks. */
+/**
+ * Reads the query string and a form or JSON body into flat string fields.
+ * @param input - The callback input from the adapter.
+ * @returns The top-level scalar fields as strings.
+ * @throws `VALIDATION_ERROR` when a JSON body is invalid or is not an object.
+ */
 export function parseBody(input: CallbackInput): Record<string, string> {
   const fields: Record<string, string> = { ...input.query };
   const raw = input.rawBody.trim();

@@ -1,6 +1,8 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
+/** Hash algorithms supported for signing. */
 export type HashAlgorithm = "sha256" | "sha512";
+/** How a digest is written as text. */
 export type DigestEncoding = "hex-lower" | "hex-upper" | "base64";
 
 function encode(digest: Buffer, encoding: DigestEncoding): string {
@@ -14,6 +16,14 @@ function encode(digest: Buffer, encoding: DigestEncoding): string {
   }
 }
 
+/**
+ * Computes an HMAC.
+ * @param algorithm - The hash algorithm.
+ * @param key - The secret key.
+ * @param message - The text to sign.
+ * @param encoding - How to write the digest, upper-case hex by default.
+ * @returns The encoded digest.
+ */
 export function hmac(
   algorithm: HashAlgorithm,
   key: string | Buffer,
@@ -23,6 +33,13 @@ export function hmac(
   return encode(createHmac(algorithm, key).update(message, "utf8").digest(), encoding);
 }
 
+/**
+ * Computes a plain hash.
+ * @param algorithm - The hash algorithm.
+ * @param message - The text to hash.
+ * @param encoding - How to write the digest, upper-case hex by default.
+ * @returns The encoded digest.
+ */
 export function hash(
   algorithm: HashAlgorithm,
   message: string,
@@ -32,9 +49,10 @@ export function hash(
 }
 
 /**
- * Constant-time string comparison for signatures. Both sides are hashed first, so the
- * comparison takes the same time whatever their lengths, and never uses `===`.
- * Comparison is exact: normalize case before calling if a provider needs that.
+ * Compares two strings, such as signatures, in constant time. Both sides are hashed first, so length does not leak. The comparison is exact, so normalize case first if a provider needs that.
+ * @param a - The first string.
+ * @param b - The second string.
+ * @returns True when the strings are identical.
  */
 export function safeEqual(a: string, b: string): boolean {
   const left = createHash("sha256").update(a, "utf8").digest();

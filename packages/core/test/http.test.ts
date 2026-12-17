@@ -46,9 +46,7 @@ afterAll(async () => {
 
 describe("HttpClient: timeouts and retries", () => {
   it("returns pending on timeout and does not retry a charge", async () => {
-    handler = () => {
-      /* never answer */
-    };
+    handler = () => {};
     const client = new HttpClient({ timeoutMs: 150 });
     const result = await client.request({
       method: "POST",
@@ -56,7 +54,7 @@ describe("HttpClient: timeouts and retries", () => {
       json: { amount: "10.00" },
     });
     expect(result).toMatchObject({ outcome: "pending", reason: "timeout" });
-    // Wait longer than any plausible retry delay, then confirm only one request ever arrived.
+
     await new Promise((r) => setTimeout(r, 400));
     expect(hits).toHaveLength(1);
   });
@@ -65,7 +63,6 @@ describe("HttpClient: timeouts and retries", () => {
     handler = (_req, res) => {
       res.writeHead(200, { "content-type": "application/json" });
       res.write('{"partial":');
-      // never finish
     };
     const result = await new HttpClient({ timeoutMs: 150 }).request({
       method: "GET",
@@ -218,7 +215,7 @@ describe("HttpClient: certificate checking cannot be turned off", () => {
     beforeAll(async () => {
       try {
         dir = mkdtempSync(join(tmpdir(), "paisakit-tls-"));
-        // Generated at test time, so no private key is stored in the repository.
+
         execFileSync(
           "openssl",
           [
@@ -248,7 +245,7 @@ describe("HttpClient: certificate checking cannot be turned off", () => {
         await new Promise<void>((r) => tlsServer!.listen(0, "127.0.0.1", r));
         url = `https://localhost:${(tlsServer.address() as AddressInfo).port}/`;
       } catch {
-        tlsServer = undefined; // openssl missing: the test below fails loudly rather than skipping
+        tlsServer = undefined;
       }
     });
 

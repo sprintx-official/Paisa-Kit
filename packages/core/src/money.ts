@@ -1,9 +1,6 @@
 import { PaisaKitError } from "./errors.js";
 
-/**
- * Only PKR is supported for now. UBL's guide examples use AED, which is an open
- * item in the SRS, so no other currency is added until it is confirmed.
- */
+/** Supported currencies. Only PKR for now. */
 export type CurrencyCode = "PKR";
 
 const EXPONENT: Record<CurrencyCode, number> = { PKR: 2 };
@@ -14,17 +11,20 @@ function assertCurrency(currency: string): asserts currency is CurrencyCode {
   }
 }
 
-/**
- * An amount of money held as an integer count of minor units (paisa).
- * Floats are never used, so there are no rounding errors. Amounts are never negative.
- */
+/** An amount held as a whole number of minor units (paisa), so there are no rounding errors. Never negative. */
 export class Money {
   private constructor(
     readonly minor: bigint,
     readonly currency: CurrencyCode,
   ) {}
 
-  /** From an integer count of paisa, e.g. `fromMinor(12345)` is Rs 123.45. */
+  /**
+   * Creates an amount from a whole number of paisa, for example `fromMinor(12345)` is Rs 123.45.
+   * @param minor - Paisa as a bigint, a safe integer or an integer string.
+   * @param currency - The currency, PKR by default.
+   * @returns The amount.
+   * @throws `VALIDATION_ERROR` when the value is negative, not an integer or in an unsupported currency.
+   */
   static fromMinor(minor: bigint | number | string, currency: CurrencyCode = "PKR"): Money {
     assertCurrency(currency);
     let value: bigint;
@@ -49,9 +49,11 @@ export class Money {
   }
 
   /**
-   * From a decimal amount in rupees, e.g. `"1234.50"`. Strings are preferred.
-   * Anything with more precision than the currency allows is rejected, never rounded,
-   * so `0.1 + 0.2` style float results (`0.30000000000000004`) fail loudly.
+   * Creates an amount from a decimal in rupees such as `"1234.50"`. Extra precision is rejected, never rounded, so float noise such as `0.30000000000000004` fails.
+   * @param value - The amount as a decimal string, or a number whose text is exact.
+   * @param currency - The currency, PKR by default.
+   * @returns The amount.
+   * @throws `VALIDATION_ERROR` when the value is negative, too precise, not a plain decimal or in an unsupported currency.
    */
   static fromMajor(value: string | number, currency: CurrencyCode = "PKR"): Money {
     assertCurrency(currency);
@@ -71,28 +73,59 @@ export class Money {
     return new Money(BigInt(whole + fraction), currency);
   }
 
+  /**
+   * Tells whether the amount is zero.
+   * @returns True when the amount is zero.
+   */
   isZero(): boolean {
     return this.minor === 0n;
   }
 
+  /**
+   * Tells whether the amount is above zero.
+   * @returns True when the amount is above zero.
+   */
   isPositive(): boolean {
     return this.minor > 0n;
   }
 
+  /**
+   * Tells whether two amounts are the same.
+   * @param other - The amount to compare with.
+   * @returns True when currency and value are the same.
+   */
   equals(other: Money): boolean {
     return this.currency === other.currency && this.minor === other.minor;
   }
 
+  /**
+   * Compares two amounts of the same currency.
+   * @param other - The amount to compare with.
+   * @returns -1 when smaller, 0 when equal, 1 when larger.
+   * @throws `VALIDATION_ERROR` when the currencies differ.
+   */
   compareTo(other: Money): -1 | 0 | 1 {
     this.assertSameCurrency(other);
     return this.minor < other.minor ? -1 : this.minor > other.minor ? 1 : 0;
   }
 
+  /**
+   * Adds two amounts of the same currency.
+   * @param other - The amount to add.
+   * @returns The sum.
+   * @throws `VALIDATION_ERROR` when the currencies differ.
+   */
   add(other: Money): Money {
     this.assertSameCurrency(other);
     return new Money(this.minor + other.minor, this.currency);
   }
 
+  /**
+   * Subtracts an amount of the same currency.
+   * @param other - The amount to take away.
+   * @returns The difference.
+   * @throws `VALIDATION_ERROR` when the currencies differ or the result would be negative.
+   */
   subtract(other: Money): Money {
     this.assertSameCurrency(other);
     if (other.minor > this.minor) {
@@ -101,22 +134,36 @@ export class Money {
     return new Money(this.minor - other.minor, this.currency);
   }
 
-  /** Integer paisa as a string, e.g. `"123450"`. For providers that want minor units. */
+  /**
+   * Formats the amount as whole paisa, for example `"123450"`, for providers that want minor units.
+   * @returns The integer paisa as a string.
+   */
   toMinorString(): string {
     return this.minor.toString();
   }
 
-  /** Fixed decimal rupees, e.g. `"1234.50"`. For providers that want a decimal amount. */
+  /**
+   * Formats the amount as fixed decimal rupees, for example `"1234.50"`, for providers that want a decimal amount.
+   * @returns The decimal string with two decimal places.
+   */
   toDecimalString(): string {
     const exponent = EXPONENT[this.currency];
     const digits = this.minor.toString().padStart(exponent + 1, "0");
     return `${digits.slice(0, -exponent)}.${digits.slice(-exponent)}`;
   }
 
+  /**
+   * Formats the amount for display, for example `PKR 1234.50`.
+   * @returns The currency and decimal amount.
+   */
   toString(): string {
     return `${this.currency} ${this.toDecimalString()}`;
   }
 
+  /**
+   * Serializes the amount without losing precision.
+   * @returns The decimal string and the currency.
+   */
   toJSON(): { amount: string; currency: CurrencyCode } {
     return { amount: this.toDecimalString(), currency: this.currency };
   }

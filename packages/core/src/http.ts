@@ -3,46 +3,36 @@ import { PaisaKitError } from "./errors.js";
 import { noopLogger, type Logger } from "./logger.js";
 import { redactString } from "./redact.js";
 
-/**
- * Safe HTTP client for provider calls.
- *
- * - Certificate checking is always on. There is no option to turn it off, unknown
- *   options are rejected, and a process that disables it globally
- *   (NODE_TLS_REJECT_UNAUTHORIZED=0) makes every HTTPS request fail.
- * - Every request has a timeout. A timeout is not an error: it comes back as
- *   `{ outcome: "pending" }`, because the provider may have processed the request.
- * - There are no automatic retries. A charge or refund is never sent twice by the SDK.
- * - Redirects are not followed, so a request body is never replayed elsewhere.
- * - Plain HTTP is only allowed to loopback addresses in sandbox (for the mock gateway).
- */
-
 export const DEFAULT_TIMEOUT_MS = 30_000;
 
 const ALLOWED_OPTIONS = new Set(["environment", "timeoutMs", "userAgent", "headers", "logger"]);
 
+/** Options for HttpClient. Certificate checking cannot be changed or turned off. */
 export interface HttpClientOptions {
   environment?: Environment;
-  /** Default timeout for each request. */
+  /** Default timeout for each request in milliseconds. 30 seconds when not set. */
   timeoutMs?: number;
   userAgent?: string;
-  /** Headers sent on every request. */
+
   headers?: Record<string, string>;
   logger?: Logger;
 }
 
+/** One request to send. */
 export interface HttpRequest {
   method: "GET" | "POST" | "PUT" | "DELETE";
   url: string;
   headers?: Record<string, string>;
-  /** Sent as JSON. */
+
   json?: unknown;
-  /** Sent as application/x-www-form-urlencoded. */
+
   form?: Record<string, string>;
-  /** Sent as is. */
+
   body?: string;
   timeoutMs?: number;
 }
 
+/** The provider answered. */
 export interface HttpResponse {
   outcome: "response";
   status: number;
@@ -51,13 +41,14 @@ export interface HttpResponse {
   body: string;
 }
 
-/** The request may or may not have reached the provider. Treat the payment as pending. */
+/** The request may or may not have reached the provider, so the payment must be treated as pending. */
 export interface HttpPending {
   outcome: "pending";
   reason: "timeout" | "network";
   message: string;
 }
 
+/** Either a response or a pending outcome. A timeout is never thrown. */
 export type HttpResult = HttpResponse | HttpPending;
 
 const TLS_CODE =
@@ -78,12 +69,21 @@ function isLoopback(hostname: string): boolean {
   return host === "localhost" || host === "::1" || /^127(\.\d{1,3}){3}$/.test(host);
 }
 
+/**
+ * HTTP client for provider calls.
+ * Every request has a timeout, nothing is retried, redirects are not followed and certificate checking cannot be turned off.
+ */
 export class HttpClient {
   readonly #environment: Environment;
   readonly #timeoutMs: number;
   readonly #headers: Record<string, string>;
   readonly #logger: Logger;
 
+  /**
+   * Creates the client.
+   * @param options - Environment, default timeout, user agent, default headers and logger.
+   * @throws `CONFIG_ERROR` for an unknown option, such as one that would weaken TLS, or an invalid value.
+   */
   constructor(options: HttpClientOptions = {}) {
     for (const name of Object.keys(options)) {
       if (!ALLOWED_OPTIONS.has(name)) {
@@ -106,6 +106,12 @@ export class HttpClient {
     this.#logger = options.logger ?? noopLogger;
   }
 
+  /**
+   * Sends one request, once.
+   * @param request - The method, URL and optional body and timeout.
+   * @returns The response, or `pending` when there was no answer in time or the connection failed.
+   * @throws `TLS_ERROR` when the certificate cannot be verified, `CONFIG_ERROR` when the URL is not allowed, and `VALIDATION_ERROR` for an invalid URL or timeout.
+   */
   async request(request: HttpRequest): Promise<HttpResult> {
     const url = this.#checkUrl(request.url);
     const timeoutMs = request.timeoutMs ?? this.#timeoutMs;
@@ -129,7 +135,6 @@ export class HttpClient {
     const started = Date.now();
     const safeUrl = redactString(`${url.origin}${url.pathname}`);
     try {
-      // The timeout covers connecting, the response headers and reading the body.
       const signal = AbortSignal.timeout(timeoutMs);
       const init: RequestInit = { method: request.method, headers, redirect: "manual", signal };
       if (body !== undefined) init.body = body;

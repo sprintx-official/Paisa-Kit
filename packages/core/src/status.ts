@@ -1,10 +1,3 @@
-/**
- * Common payment states across all providers (FR-6).
- *
- * `pending` is also what an unknown result becomes (timeout, no answer).
- * An order may be treated as paid only when the status is `paid` and came
- * from a verified result.
- */
 export const PAYMENT_STATUSES = [
   "created",
   "pending",
@@ -14,6 +7,7 @@ export const PAYMENT_STATUSES = [
   "refunded",
 ] as const;
 
+/** A common payment state. `pending` is also what an unknown result becomes. */
 export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
 
 const TRANSITIONS: Record<PaymentStatus, readonly PaymentStatus[]> = {
@@ -25,11 +19,21 @@ const TRANSITIONS: Record<PaymentStatus, readonly PaymentStatus[]> = {
   refunded: [],
 };
 
+/**
+ * Tells whether a status can no longer change.
+ * @param status - The payment status.
+ * @returns True for failed, cancelled and refunded.
+ */
 export function isTerminalStatus(status: PaymentStatus): boolean {
   return status === "failed" || status === "cancelled" || status === "refunded";
 }
 
-/** Whether moving from one state to another makes sense. Same-state is allowed (idempotent). */
+/**
+ * Tells whether moving between two states makes sense. Staying in the same state is allowed.
+ * @param from - The current status.
+ * @param to - The new status.
+ * @returns True when the move is allowed.
+ */
 export function canTransition(from: PaymentStatus, to: PaymentStatus): boolean {
   return from === to || TRANSITIONS[from].includes(to);
 }

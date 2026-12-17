@@ -9,6 +9,7 @@ export interface ProviderCapabilities {
   refund: boolean;
 }
 
+/** Input for creating a hosted checkout payment. */
 export interface CreateCheckoutInput {
   /** The merchant's own order id. */
   orderId: string;
@@ -27,6 +28,7 @@ export interface RedirectInstruction {
   fields?: Record<string, string>;
 }
 
+/** A created checkout and where to send the customer. */
 export interface CheckoutResult {
   provider: string;
   orderId: string;
@@ -34,6 +36,7 @@ export interface CheckoutResult {
   redirect: RedirectInstruction;
 }
 
+/** The state of a payment. */
 export interface PaymentResult {
   provider: string;
   orderId: string;
@@ -45,19 +48,18 @@ export interface PaymentResult {
   message?: string;
 }
 
-/**
- * A result the SDK has confirmed with the provider (signature check, status
- * query or finalization call). Only this type may be used to mark an order paid.
- */
+/** A result the SDK confirmed with the provider (signature check, status query or finalization call). Only this type may be used to mark an order paid. */
 export interface VerifiedPayment extends PaymentResult {
   verified: true;
 }
 
+/** Identifies a payment to look up. */
 export interface PaymentRef {
   orderId: string;
   providerTransactionId?: string;
 }
 
+/** Input for a direct wallet payment. */
 export interface WalletPaymentInput {
   orderId: string;
   amount: Money;
@@ -65,6 +67,7 @@ export interface WalletPaymentInput {
   description?: string;
 }
 
+/** Input for a refund. */
 export interface RefundInput {
   orderId: string;
   providerTransactionId?: string;
@@ -74,6 +77,7 @@ export interface RefundInput {
   reason?: string;
 }
 
+/** The outcome of a refund request. */
 export interface RefundResult {
   provider: string;
   orderId: string;
@@ -87,11 +91,11 @@ export interface CallbackInput {
   method: string;
   headers: Record<string, string | string[] | undefined>;
   query: Record<string, string>;
-  /** The body exactly as received. Needed when a provider signs the raw payload. */
+  /** The body exactly as received, for providers that sign the raw payload. */
   rawBody: string;
 }
 
-/** What a provider module receives: the input plus the parsed body. */
+/** What a provider module receives: the callback input plus the parsed body. */
 export interface CallbackRequest extends CallbackInput {
   /** Top-level scalar fields from a form or JSON body, as strings. */
   body: Record<string, string>;
@@ -99,13 +103,7 @@ export interface CallbackRequest extends CallbackInput {
 
 /**
  * The interface every provider module implements.
- *
- * Rules every implementation must follow:
- * - `verifyCallback` throws `SIGNATURE_INVALID` on a bad signature and only returns a
- *   result after confirming it with the provider's own verification method.
- * - An unknown outcome (timeout) is returned as status `pending`.
- * - Charges and refunds are never retried automatically.
- * - Operations the provider lacks are left undefined (see `capabilities`).
+ * `verifyCallback` throws `SIGNATURE_INVALID` for a bad signature and returns only after the provider's own verification. An unknown outcome is returned with status `pending`, and charges and refunds are never retried. Operations a provider lacks are left undefined; see `capabilities`.
  */
 export interface PaymentProvider {
   readonly id: string;
