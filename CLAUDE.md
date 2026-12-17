@@ -42,6 +42,7 @@ pnpm workspaces monorepo, ESM TypeScript.
 - Never copy provider PDFs, sample code or text into the repo. Write specs and docs in our own words. Never copy the insecure habits of provider samples (for example disabling certificate checks).
 - Real secrets, merchant ids and CNIC or mobile numbers never appear in code, tests, logs, fixtures or commits. Use fictional values.
 - Do not weaken the safety rules without asking and writing an ADR: TLS checking always on, timeout means `pending`, no automatic retry of a charge or refund, only verified payments are handed to the app, amounts are integer paisa, redaction before logging.
+- Behaviour or public API changes need a changeset (`pnpm changeset`). Never edit package versions or changelogs by hand, and never publish. See docs/releasing.md.
 - Behaviour changes need tests. Signing, money and payment-state logic always get tests. Provider logic gets spec vectors plus mock gateway tests.
 - Shared code is promoted to `core` only when used by 3 or more packages.
 

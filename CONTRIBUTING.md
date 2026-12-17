@@ -62,6 +62,10 @@ JSDoc (`/** */`) is required on everything exported from `packages/*/src` (funct
 
 Fill in the checklist in the pull request template. Provider changes need sandbox evidence. Adding a provider: follow [docs/providers/adding-a-provider.md](docs/providers/adding-a-provider.md). Security problems go through [SECURITY.md](SECURITY.md), never a public issue.
 
+## Releases
+
+A pull request that changes published behaviour or a public API adds a changeset with `pnpm changeset`. Releases are cut by maintainers, see [docs/releasing.md](docs/releasing.md).
+
 ## Reviews and merging
 
 - One concern per pull request. Keep it under about 400 changed lines, not counting the lockfile. Split bigger work into several pull requests.

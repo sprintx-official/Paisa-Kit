@@ -25,6 +25,12 @@ Settings a repository admin applies on GitHub so the rules in `CONTRIBUTING.md` 
 - Enable Dependabot alerts and security updates.
 - Enable secret scanning and push protection.
 
+## Releases
+
+- Store the npm automation token as the repository secret `NPM_TOKEN`.
+- Protect `v*` tags so only maintainers can create them.
+- Full steps are in [releasing.md](releasing.md).
+
 ## Labels
 
 Create these labels so the issue templates can apply them: `bug`, `enhancement`, `provider`, `adapter`, `docs`, `good first issue` and `help wanted`. Keep the list short.

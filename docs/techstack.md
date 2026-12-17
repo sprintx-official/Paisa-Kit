@@ -26,22 +26,24 @@ Published packages have no runtime dependencies beyond `@paisakit/core`.
 
 ## Tooling
 
-| Purpose          | Tool                                    | Version |
-| ---------------- | --------------------------------------- | ------- |
-| Test runner      | Vitest                                  | 5.1     |
-| Linting          | ESLint + typescript-eslint              | 10 / 8  |
-| JSDoc rules      | eslint-plugin-jsdoc                     | 65      |
-| Comment ban      | local rule `scripts/eslint/no-comments` | —       |
-| Formatting       | Prettier                                | 3.10    |
-| Git hooks        | Husky + lint-staged                     | 9 / 17  |
-| Commit messages  | commitlint                              | 21      |
-| Dead code        | knip                                    | 6       |
-| Secret scan      | `scripts/check-secrets.mjs`             | —       |
-| Dependency audit | `pnpm audit`                            | —       |
-| Agent guardrails | `.claude/settings.json` and hooks       | —       |
-| Branch names     | `scripts/check-branch.mjs`              | —       |
-| Spec runner      | `spec/runner/run.mjs` (no dependencies) | —       |
-| CI               | GitHub Actions                          | —       |
+| Purpose                | Tool                                          | Version |
+| ---------------------- | --------------------------------------------- | ------- |
+| Test runner            | Vitest                                        | 5.1     |
+| Linting                | ESLint + typescript-eslint                    | 10 / 8  |
+| JSDoc rules            | eslint-plugin-jsdoc                           | 65      |
+| Comment ban            | local rule `scripts/eslint/no-comments`       | —       |
+| Formatting             | Prettier                                      | 3.10    |
+| Git hooks              | Husky + lint-staged                           | 9 / 17  |
+| Commit messages        | commitlint                                    | 21      |
+| Changelog and versions | Changesets (one shared version)               | 3       |
+| Release                | GitHub Actions, tag-triggered, npm provenance | —       |
+| Dead code              | knip                                          | 6       |
+| Secret scan            | `scripts/check-secrets.mjs`                   | —       |
+| Dependency audit       | `pnpm audit`                                  | —       |
+| Agent guardrails       | `.claude/settings.json` and hooks             | —       |
+| Branch names           | `scripts/check-branch.mjs`                    | —       |
+| Spec runner            | `spec/runner/run.mjs` (no dependencies)       | —       |
+| CI                     | GitHub Actions                                | —       |
 
 TypeScript is pinned to 6.0 because `typescript-eslint` does not support 7 yet.
 

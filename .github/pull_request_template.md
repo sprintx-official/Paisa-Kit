@@ -6,6 +6,7 @@
 - [ ] `pnpm check` passes
 - [ ] New or changed exports have JSDoc (description, `@param`, `@returns`, `@throws`)
 - [ ] Behaviour changes have tests
+- [ ] Changes to published behaviour or public API have a changeset (`pnpm changeset`)
 - [ ] A non-obvious decision has an ADR in `docs/adr`
 - [ ] No comments, no `any`, no `!`
 - [ ] No secrets, real merchant data, CNIC or mobile numbers, and no provider PDFs

@@ -40,3 +40,4 @@ What gets easier, what gets harder, and what is left open.
 | [0007](0007-spec-folder-and-mock-gateway.md)           | Language-neutral spec and a local mock gateway    |
 | [0008](0008-git-workflow-enforcement.md)               | Branch and commit rules enforced by hooks and CI  |
 | [0009](0009-agent-guardrails-and-secret-scanning.md)   | Agent guardrails and secret scanning              |
+| [0010](0010-release-and-versioning.md)                 | Release and versioning                            |
