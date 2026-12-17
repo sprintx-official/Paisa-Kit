@@ -50,6 +50,10 @@ Code comments are not allowed (`//` and `/* */`), in source, tests, scripts and 
 
 JSDoc (`/** */`) is required on everything exported from `packages/*/src` (functions, classes, methods, interfaces, type aliases) and is allowed only there. Write what a caller needs: a description, a `@param` for each parameter, `@returns`, and `@throws` when it can throw. Do not write types in JSDoc, TypeScript already has them.
 
+## Pull requests
+
+Fill in the checklist in the pull request template. Provider changes need sandbox evidence. Adding a provider: follow [docs/providers/adding-a-provider.md](docs/providers/adding-a-provider.md). Security problems go through [SECURITY.md](SECURITY.md), never a public issue.
+
 ## Code style
 
 - Prettier formats everything. Run `pnpm format` to fix files.
