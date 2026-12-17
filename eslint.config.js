@@ -23,6 +23,7 @@ export default tseslint.config(
       ],
       "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
       "@typescript-eslint/ban-ts-comment": "error",
+      "@typescript-eslint/no-non-null-assertion": "error",
       eqeqeq: ["error", "always"],
       "no-console": "error",
     },
@@ -56,14 +57,6 @@ export default tseslint.config(
       "jsdoc/check-tag-names": "error",
       "jsdoc/no-types": "error",
       "jsdoc/empty-tags": "error",
-    },
-  },
-
-  {
-    files: ["**/test/**/*.ts"],
-    rules: {
-      "@typescript-eslint/no-explicit-any": "off",
-      "@typescript-eslint/no-non-null-assertion": "off",
     },
   },
 

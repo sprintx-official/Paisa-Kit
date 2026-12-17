@@ -26,6 +26,10 @@ export interface MockProviderOptions {
   timeoutMs?: number;
 }
 
+/** The mock provider. It supports status checks and wallet payments, so those methods are always present. */
+export type MockProvider = PaymentProvider &
+  Required<Pick<PaymentProvider, "getStatus" | "payWithWallet">>;
+
 const STATUS_MAP: Record<string, PaymentStatus> = {
   success: "paid",
   failed: "failed",
@@ -37,7 +41,7 @@ const STATUS_MAP: Record<string, PaymentStatus> = {
  * @param options - The gateway URL and secret, and optional callback URL and timeout.
  * @returns The mock provider.
  */
-export function createMockProvider(options: MockProviderOptions): PaymentProvider {
+export function createMockProvider(options: MockProviderOptions): MockProvider {
   const http = new HttpClient({ environment: "sandbox", timeoutMs: options.timeoutMs ?? 2_000 });
 
   const parseSigned = (fields: Record<string, string>, orderId?: string): VerifiedPayment => {

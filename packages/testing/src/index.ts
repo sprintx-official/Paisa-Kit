@@ -13,4 +13,4 @@ export type {
   RecordedRequest,
 } from "./gateway.js";
 export { createMockProvider } from "./provider.js";
-export type { MockProviderOptions } from "./provider.js";
+export type { MockProvider, MockProviderOptions } from "./provider.js";

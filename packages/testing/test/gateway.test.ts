@@ -67,7 +67,7 @@ describe("mock gateway: every outcome can be triggered from a test", () => {
   });
 
   it("success", async () => {
-    const result = await provider().payWithWallet!({
+    const result = await provider().payWithWallet({
       orderId: "S1",
       amount: Money.fromMajor("100.50"),
       mobile: "03001234567",
@@ -79,7 +79,7 @@ describe("mock gateway: every outcome can be triggered from a test", () => {
 
   it("failure", async () => {
     gateway.setDefaultScenario("failure");
-    const result = await provider().payWithWallet!({
+    const result = await provider().payWithWallet({
       orderId: "F1",
       amount: Money.fromMajor("5"),
       mobile: "03001234567",
@@ -89,7 +89,7 @@ describe("mock gateway: every outcome can be triggered from a test", () => {
 
   it("cancel", async () => {
     gateway.setDefaultScenario("cancel");
-    const result = await provider().payWithWallet!({
+    const result = await provider().payWithWallet({
       orderId: "C1",
       amount: Money.fromMajor("5"),
       mobile: "03001234567",
@@ -99,7 +99,7 @@ describe("mock gateway: every outcome can be triggered from a test", () => {
 
   it("timeout gives pending, and the charge is sent only once", async () => {
     gateway.setDefaultScenario("timeout");
-    const result = await provider().payWithWallet!({
+    const result = await provider().payWithWallet({
       orderId: "T1",
       amount: Money.fromMajor("5"),
       mobile: "03001234567",
@@ -112,7 +112,7 @@ describe("mock gateway: every outcome can be triggered from a test", () => {
   it("tampered hash is rejected as SIGNATURE_INVALID", async () => {
     gateway.setDefaultScenario("tampered_hash");
     await expect(
-      provider().payWithWallet!({
+      provider().payWithWallet({
         orderId: "H1",
         amount: Money.fromMajor("5"),
         mobile: "03001234567",
@@ -139,11 +139,11 @@ describe("mock gateway: every outcome can be triggered from a test", () => {
       returnUrl: "https://merchant.example/return",
     });
     gateway.setScenario("ST1", "success");
-    expect(await p.getStatus!({ orderId: "ST1" })).toMatchObject({ status: "paid" });
+    expect(await p.getStatus({ orderId: "ST1" })).toMatchObject({ status: "paid" });
     gateway.setScenario("ST1", "failure");
-    expect(await p.getStatus!({ orderId: "ST1" })).toMatchObject({ status: "failed" });
+    expect(await p.getStatus({ orderId: "ST1" })).toMatchObject({ status: "failed" });
     gateway.setScenario("ST1", "timeout");
-    expect(await p.getStatus!({ orderId: "ST1" })).toMatchObject({ status: "pending" });
+    expect(await p.getStatus({ orderId: "ST1" })).toMatchObject({ status: "pending" });
   });
 
   it("signs with the documented rule", () => {

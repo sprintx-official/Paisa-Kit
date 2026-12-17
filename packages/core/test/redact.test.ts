@@ -52,7 +52,11 @@ describe("redaction by field name", () => {
       list: [{ secret: "a" }],
       cyclic,
       err: new Error("password=hunter2 failed"),
-    }) as any;
+    }) as {
+      list: [{ secret: string }];
+      cyclic: { password: string; self: string };
+      err: { message: string };
+    };
     expect(out.list[0].secret).toBe("[REDACTED]");
     expect(out.cyclic.password).toBe("[REDACTED]");
     expect(out.cyclic.self).toBe("[Circular]");

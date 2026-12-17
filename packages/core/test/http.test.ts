@@ -235,24 +235,26 @@ describe("HttpClient: certificate checking cannot be turned off", () => {
           ],
           { cwd: dir, stdio: "ignore" },
         );
-        tlsServer = createHttpsServer(
+        const secure = createHttpsServer(
           { key: readFileSync(join(dir, "k.pem")), cert: readFileSync(join(dir, "c.pem")) },
           (_req, res) => {
             hits.push({ method: "TLS", url: "", body: "" });
             res.end("should never be reached");
           },
         );
-        await new Promise<void>((r) => tlsServer!.listen(0, "127.0.0.1", r));
-        url = `https://localhost:${(tlsServer.address() as AddressInfo).port}/`;
+        await new Promise<void>((r) => secure.listen(0, "127.0.0.1", r));
+        tlsServer = secure;
+        url = `https://localhost:${(secure.address() as AddressInfo).port}/`;
       } catch {
         tlsServer = undefined;
       }
     });
 
     afterAll(async () => {
-      if (tlsServer) {
-        tlsServer.closeAllConnections();
-        await new Promise<void>((r) => tlsServer!.close(() => r()));
+      const active = tlsServer;
+      if (active) {
+        active.closeAllConnections();
+        await new Promise<void>((r) => active.close(() => r()));
       }
       if (dir) rmSync(dir, { recursive: true, force: true });
     });
