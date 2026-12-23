@@ -14,3 +14,5 @@ export type {
 } from "./gateway.js";
 export { createMockProvider } from "./provider.js";
 export type { MockProvider, MockProviderOptions } from "./provider.js";
+export { createMockUblGateway } from "./ubl-gateway.js";
+export type { MockUblGateway, MockUblOutcome, MockUblRequest } from "./ubl-gateway.js";
