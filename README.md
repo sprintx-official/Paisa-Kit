@@ -18,13 +18,14 @@ spec/            language-neutral provider fields, signing rules and test exampl
 packages/
   core/          money, payment states, errors, safe HTTP, redacting logger, signatures, callback handler
   testing/       local mock payment gateway (and a reference mock provider)
+  ubl/           UBL hosted card checkout
 docs/adr/        decision records: why things are the way they are
 docs/known-limitations.md   shortcuts we plan to fix
 docs/scope.md    what PaisaKit covers and what it does not
 apps/            docs site and example apps (later)
 ```
 
-Planned next: `jazzcash`, `easypaisa`, `ubl` provider packages and `express`, `next`, `nestjs` adapters.
+Planned next: `jazzcash` and `easypaisa` provider packages and `express`, `next`, `nestjs` adapters.
 
 ## Develop
 
