@@ -1,0 +1,34 @@
+{
+  "name": "@paisakit/ubl",
+  "version": "0.0.0",
+  "description": "Unofficial PaisaKit provider for UBL hosted card checkout.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@paisakit/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@paisakit/testing": "workspace:*"
+  }
+}
