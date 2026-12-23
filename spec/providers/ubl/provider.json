@@ -1,0 +1,36 @@
+{
+  "specVersion": 1,
+  "id": "ubl",
+  "name": "UBL (hosted card checkout)",
+  "notes": "Unofficial. UBL does not sign its browser return, so PaisaKit signs the order id and amount that it puts on the return URL. The signing rule below is PaisaKit's own.",
+  "environments": {
+    "sandbox": { "baseUrl": "https://demo-ipg.ctdev.comtrust.ae:2443" },
+    "production": { "baseUrl": null }
+  },
+  "amount": { "currency": "PKR", "exponent": 2, "format": "decimal" },
+  "fields": {
+    "return": {
+      "pk_order": { "type": "string", "required": true },
+      "pk_amount": { "type": "amount", "required": true },
+      "pk_sig": { "type": "string", "required": true },
+      "TransactionID": { "type": "string", "required": true }
+    }
+  },
+  "signing": {
+    "return": {
+      "algorithm": "hmac-sha256",
+      "key": "{secret}",
+      "signatureField": "pk_sig",
+      "message": {
+        "prefix": "",
+        "suffix": "",
+        "fields": ["pk_order", "pk_amount"],
+        "includeNames": true,
+        "separator": "&",
+        "skipEmpty": false,
+        "exclude": ["pk_sig", "TransactionID"]
+      },
+      "encoding": "hex-lower"
+    }
+  }
+}

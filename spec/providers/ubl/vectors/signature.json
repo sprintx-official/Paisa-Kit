@@ -1,0 +1,32 @@
+{
+  "specVersion": 1,
+  "provider": "ubl",
+  "vectors": [
+    {
+      "id": "return-basic",
+      "kind": "signature",
+      "rule": "return",
+      "inputs": {
+        "secret": "test-secret-not-real",
+        "fields": { "pk_order": "ORD-1001", "pk_amount": "1234.50" }
+      },
+      "expected": {
+        "message": "pk_order=ORD-1001&pk_amount=1234.50",
+        "signature": "d0e14bc12197689a7807fb6267c4a50111407c59ee27ac87ae8ad3e80470e411"
+      }
+    },
+    {
+      "id": "return-spaces",
+      "kind": "signature",
+      "rule": "return",
+      "inputs": {
+        "secret": "test-secret-not-real",
+        "fields": { "pk_order": "ORD 7", "pk_amount": "10.00" }
+      },
+      "expected": {
+        "message": "pk_order=ORD 7&pk_amount=10.00",
+        "signature": "723d9d67ea2e1989ccea541d63ef1bef19ac42b95ad4b6cd9f520f2edbc3bdfd"
+      }
+    }
+  ]
+}
