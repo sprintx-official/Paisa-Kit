@@ -1,0 +1,31 @@
+---
+title: Money and amounts
+description: Amounts are whole paisa, so nothing is rounded.
+---
+
+`Money` holds an amount as a whole number of paisa. It is never negative, and only PKR is supported.
+
+<CodeSample name="money" />
+
+## Creating an amount
+
+| Call | Input | Result |
+| --- | --- | --- |
+| `Money.fromMajor("1234.50")` | Rupees | PKR 1234.50 |
+| `Money.fromMinor(123450)` | Paisa | PKR 1234.50 |
+
+Extra precision is rejected, never rounded. `Money.fromMajor(0.1 + 0.2)` throws, because the number
+is really `0.30000000000000004`. Pass strings when the value comes from a form or a database.
+
+## Using an amount
+
+| Method | Returns |
+| --- | --- |
+| `add`, `subtract` | A new amount. `subtract` throws if the result would be negative |
+| `equals`, `compareTo` | A comparison |
+| `isZero`, `isPositive` | A check |
+| `toDecimalString()` | `"1234.50"` |
+| `toMinorString()` | `"123450"` |
+| `toString()` | `"PKR 1234.50"` |
+
+`JSON.stringify` gives `{ "amount": "1234.50", "currency": "PKR" }`.

@@ -1,0 +1,69 @@
+---
+title: Payment flow
+description: What happens from checkout to a recorded payment.
+---
+
+## The four steps
+
+<Steps>
+<Step>
+Your server calls `createCheckout` with your order id, the amount and a return URL.
+</Step>
+<Step>
+You send the customer to the provider's page using the `redirect` from the result. Save
+`providerTransactionId` with the order if there is one.
+</Step>
+<Step>
+The provider sends the customer back. The callback handler asks the provider module to verify what
+happened.
+</Step>
+<Step>
+`onPayment` receives the verified result. Mark the order paid only when `status` is `paid`.
+</Step>
+</Steps>
+
+## The callback handler
+
+`createCallbackHandler` from `@paisakit/core` does the same work for every provider and framework.
+The adapters only translate requests and responses.
+
+| Option | What it does |
+| --- | --- |
+| `provider` | The provider that verifies the callback |
+| `onPayment` | Your code. It receives pending, failed and cancelled results too |
+| `redirectTo` | Where to send the returning customer. Without it the handler answers with JSON |
+| `store` | Remembers handled events. In memory unless you pass one |
+| `logger` | Where to log. Nothing is logged unless you pass one |
+
+## What it answers
+
+| Situation | HTTP status |
+| --- | --- |
+| Handled, or a repeat of an event already handled | 200 |
+| Bad signature or a malformed request | 400 |
+| A method other than GET or POST | 405 |
+| Verification or `onPayment` failed | 500 |
+
+With `redirectTo` set, the customer gets a 303 redirect instead of these, except for 405. When
+the request was rejected, `redirectTo` is called without a payment.
+
+## Repeated callbacks
+
+A provider can send the same result more than once. The handler runs `onPayment` once per order,
+transaction and status. If `onPayment` throws, the event is released so it can be delivered again.
+
+The built-in store lives in the memory of one process. With more than one server, pass a shared
+store:
+
+```ts
+interface CallbackDedupeStore {
+  claim(key: string): Promise<boolean> | boolean;
+  release(key: string): Promise<void> | void;
+}
+```
+
+`claim` returns `true` when the caller now owns the key, and `false` when it was already claimed.
+
+<Callout type="warn" title="Make your own update safe to repeat">
+Change the order only if it is not already paid. Then a repeated event can never ship twice.
+</Callout>
