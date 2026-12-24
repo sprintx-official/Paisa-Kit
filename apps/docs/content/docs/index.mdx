@@ -1,0 +1,40 @@
+---
+title: Introduction
+description: What PaisaKit is and how the pieces fit together.
+---
+
+PaisaKit is an open-source TypeScript SDK for Pakistani wallet and bank payments. It runs on your
+server with your own merchant account. It is not a hosted service and never holds money.
+
+<Callout type="warn" title="Unofficial project">
+PaisaKit is an independent open-source project. It is not affiliated with, or endorsed by, any
+payment provider.
+</Callout>
+
+## What you get
+
+| Package | What it does |
+| --- | --- |
+| `@paisakit/core` | Money, payment states, errors and the callback handler |
+| `@paisakit/ubl` | UBL hosted card checkout |
+| `@paisakit/express` | Adapter for Express 4 and 5 |
+| `@paisakit/next` | Adapter for Next.js App Router |
+| `@paisakit/nestjs` | Adapter for NestJS 11 and 12 |
+| `@paisakit/testing` | A local fake provider for your tests |
+
+## How a payment works
+
+<Steps>
+<Step>
+Your server creates a checkout and sends the customer to the provider's payment page.
+</Step>
+<Step>
+The customer pays there. Card details never touch your server.
+</Step>
+<Step>
+The customer comes back, and PaisaKit asks the provider what happened.
+</Step>
+<Step>
+Your app records the result. Only `paid` means paid.
+</Step>
+</Steps>

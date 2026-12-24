@@ -1,0 +1,23 @@
+---
+title: Quickstart
+description: Take a UBL card payment in your framework.
+---
+
+Every example uses the same two files: one that sets up the provider, and one for your framework.
+
+## Set up the provider
+
+<CodeSample name="provider" />
+
+## Add the routes
+
+Pick your framework, and ESM or CommonJS from the menu. Your choice is remembered on every page.
+
+<CodeSample name="routes" />
+
+A TypeScript project writes `import` in both cases, and its compiler produces CommonJS for you. Use
+the CommonJS version in plain JavaScript projects. Next.js route handlers use ESM only.
+
+## What the callback receives
+
+`onPayment` runs once for each verified result. Check `payment.status` before you ship anything.
