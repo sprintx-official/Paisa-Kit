@@ -1,4 +1,4 @@
-import { PaisaKitError } from "./errors.js";
+import { PaisaKitError, isPaisaKitError } from "./errors.js";
 import { noopLogger, type Logger } from "./logger.js";
 import type { CallbackInput, CallbackRequest, PaymentProvider, VerifiedPayment } from "./types.js";
 
@@ -129,11 +129,11 @@ export function createCallbackHandler(options: CallbackHandlerOptions): Callback
       const request: CallbackRequest = { ...input, method, body: parseBody(input) };
       payment = await provider.verifyCallback(request);
     } catch (error) {
-      if (error instanceof PaisaKitError && error.code === "SIGNATURE_INVALID") {
+      if (isPaisaKitError(error) && error.code === "SIGNATURE_INVALID") {
         logger.warn("callback rejected: bad signature", { provider: provider.id });
         return answer(400, "invalid");
       }
-      if (error instanceof PaisaKitError && error.code === "VALIDATION_ERROR") {
+      if (isPaisaKitError(error) && error.code === "VALIDATION_ERROR") {
         logger.warn("callback rejected: malformed", {
           provider: provider.id,
           message: error.message,

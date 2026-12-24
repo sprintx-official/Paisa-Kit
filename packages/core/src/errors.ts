@@ -22,6 +22,8 @@ export interface PaisaKitErrorOptions {
   details?: Record<string, unknown>;
 }
 
+const BRAND = Symbol.for("paisakit.error");
+
 /** Error thrown by PaisaKit, with a stable `code` for programmatic handling. */
 export class PaisaKitError extends Error {
   readonly code: PaisaKitErrorCode;
@@ -35,6 +37,7 @@ export class PaisaKitError extends Error {
    */
   constructor(code: PaisaKitErrorCode, message: string, options: PaisaKitErrorOptions = {}) {
     super(message, options.cause !== undefined ? { cause: options.cause } : undefined);
+    Object.defineProperty(this, BRAND, { value: true });
     this.name = "PaisaKitError";
     this.code = code;
     this.details = options.details;
@@ -65,5 +68,5 @@ export class PaisaKitError extends Error {
  * @returns True when the value is a PaisaKitError.
  */
 export function isPaisaKitError(value: unknown): value is PaisaKitError {
-  return value instanceof PaisaKitError;
+  return typeof value === "object" && value !== null && BRAND in value;
 }
