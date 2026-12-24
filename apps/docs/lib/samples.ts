@@ -91,4 +91,10 @@ export const sampleSets: Record<string, Tab[]> = {
     { label: "Fake server", variants: [variant("ESM", "fake.ts", "fake-server.ts", [])] },
   ],
   fakeUbl: [{ label: "Fake UBL", variants: [variant("ESM", "fake-ubl.ts", "fake-ubl.ts", [])] }],
+  ublSetup: [{ label: "Provider", variants: [variant("ESM", "shop.ts", "ubl-setup.ts", [])] }],
+  ublCheckout: [
+    { label: "Checkout", variants: [variant("ESM", "checkout.ts", "ubl-checkout.ts", [])] },
+  ],
+  ublReturn: [{ label: "Return", variants: [variant("ESM", "return.ts", "ubl-return.ts", [])] }],
+  ublRefund: [{ label: "Refund", variants: [variant("ESM", "refund.ts", "ubl-refund.ts", [])] }],
 };

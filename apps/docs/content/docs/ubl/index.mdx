@@ -1,0 +1,50 @@
+---
+title: UBL overview
+description: Hosted card checkout through your own UBL merchant account.
+---
+
+With `@paisakit/ubl` the customer types their card details on UBL's payment page, not on your site.
+PaisaKit starts the payment, confirms it when the customer comes back and tells your code the result.
+
+<Callout title="Unofficial">
+PaisaKit is not affiliated with or endorsed by UBL.
+</Callout>
+
+## What it supports
+
+| Feature | Supported |
+| --- | --- |
+| Hosted card checkout in PKR | Yes |
+| Confirming the payment on return | Yes |
+| Refund | Full amount only, off until you turn it on |
+| Status check | No |
+| Wallet payment | No |
+
+## What you need from the bank
+
+- A customer id, an API user name and an API password
+- For production, the gateway URL, and possibly a store and terminal name
+- Refunds enabled on your account, if you want them
+
+Keep these on your server, in environment variables or a secret store. Never put them in code or
+send them to the browser.
+
+## Install
+
+You need `@paisakit/core` and `@paisakit/ubl`. See [Installation](/docs/installation).
+
+## Create the provider
+
+<CodeSample name="ublSetup" />
+
+| Setting | Required | Meaning |
+| --- | --- | --- |
+| `customer`, `userName`, `password` | Yes | Issued by the bank. The password also signs the return URL |
+| `environment` | No | `sandbox` (default) or `production` |
+| `baseUrl` | In production | Gateway URL, including the port |
+| `store`, `terminal` | No | `0000` when not set |
+| `refundsEnabled` | No | Adds `refund`. Off by default |
+| `timeoutMs` | No | Time limit for each request. 30 seconds by default |
+| `logger` | No | A PaisaKit logger |
+
+Next: [accept a payment](/docs/ubl/accept-a-payment).

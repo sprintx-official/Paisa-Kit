@@ -1,0 +1,39 @@
+---
+title: Testing and going live
+description: Try UBL payments on your machine and in the sandbox, then switch to production.
+---
+
+## On your machine
+
+`createMockUblGateway` from `@paisakit/testing` answers like the UBL gateway, so you can test
+without a bank account.
+
+<CodeSample name="fakeUbl" />
+
+The [fake server](/docs/fake-server) page lists the outcomes you can set.
+
+## In the sandbox
+
+The provider uses the sandbox unless you set `environment: "production"`. You need test credentials
+and test card numbers from the bank. See [Sandbox testing](/docs/sandbox).
+
+These are the outcomes we saw on a demo account in December 2026:
+
+| Case | Status | Code |
+| --- | --- | --- |
+| Successful card payment | `paid` | `0` |
+| Confirmation run twice for a paid order | `paid` | `0` |
+| Card with not enough funds | `failed` | `51` |
+| Customer pressed Cancel | `cancelled` | `6824` |
+| Return without paying | `failed` | `6820` |
+| Unknown transaction | `failed` | `6804` |
+
+## Going live
+
+- Set `environment: "production"` and the `baseUrl` from the bank.
+- Set `store` and `terminal` if the bank gave you them.
+- Use your production credentials, kept apart from the test ones.
+- With more than one server, pass a shared `store` to `createCallbackHandler`.
+- Decide how you will follow up `pending` orders, because there is no status check.
+
+Read [Before you go live](/docs/before-you-go-live) for the details.

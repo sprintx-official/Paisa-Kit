@@ -1,0 +1,25 @@
+---
+title: Refunds
+description: Refund a UBL payment in full.
+---
+
+Refunds are off by default. Ask the bank to enable them for your account, then set
+`refundsEnabled: true`. Without it the provider has no `refund` method, and
+`capabilities.refund` is `false`.
+
+<CodeSample name="ublRefund" />
+
+## Full amount only
+
+`amount` must equal `originalAmount`, the amount that was paid. Anything else throws
+`VALIDATION_ERROR` before a request is sent.
+
+## Refund result
+
+| `status` | What to do |
+| --- | --- |
+| `refunded` | Mark the order refunded |
+| `pending` | Check with the bank before you try again |
+| `failed` | The bank refused. Read `providerCode` and `message` |
+
+PaisaKit sends a refund once and never retries it on its own.

@@ -1,0 +1,41 @@
+---
+title: Results and errors
+description: What UBL payments return and what can go wrong.
+---
+
+## Payment result
+
+| Field | Meaning |
+| --- | --- |
+| `status` | `paid`, `pending`, `failed` or `cancelled` |
+| `orderId`, `amount` | From your signed return URL |
+| `providerTransactionId` | UBL's transaction id |
+| `providerCode`, `message` | UBL's response code and description, when UBL answered |
+| `approvalCode` | The bank's authorization code for a paid payment. Keep it |
+
+Decide with `status`. Use the code and message for your logs and support.
+
+## How codes become statuses
+
+| Response code | Status |
+| --- | --- |
+| `0` | `paid` |
+| `112`, `6824` | `cancelled` |
+| `58`, `62`, `118`, `121`, `199`, `200`, `210`, `999` | `pending` |
+| Any other code | `failed` |
+| No answer, or an unreadable one | `pending` |
+
+A `pending` payment is unknown, not failed. The money may have moved, so check it in the bank's
+merchant portal before you ask the customer to pay again.
+
+## Errors
+
+| Code | When |
+| --- | --- |
+| `CONFIG_ERROR` | A credential, or the production `baseUrl`, is missing |
+| `VALIDATION_ERROR` | The order id, amount or return URL is not acceptable |
+| `NETWORK_ERROR` | UBL did not answer when starting a checkout |
+| `PROVIDER_ERROR` | UBL refused the checkout, or returned no usable payment page |
+| `SIGNATURE_INVALID` | The return URL was changed, or the transaction does not match the order |
+
+See [Errors](/docs/errors) for how to catch them.
