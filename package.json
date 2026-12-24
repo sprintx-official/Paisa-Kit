@@ -9,7 +9,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "tsc -b",
+    "build": "tsc -b && node scripts/build-cjs.mjs",
     "typecheck": "tsc -b && tsc -p tsconfig.test.json",
     "test": "vitest run",
     "spec:test": "node spec/runner/run.mjs",
@@ -23,8 +23,10 @@
     "version-packages": "changeset version",
     "check:release-tag": "node scripts/check-release-tag.mjs",
     "knip": "node scripts/run-knip.mjs",
-    "check": "pnpm lint && pnpm format:check && pnpm knip && pnpm typecheck && pnpm test && pnpm spec:test",
-    "prepare": "husky"
+    "check": "pnpm lint && pnpm format:check && pnpm knip && pnpm typecheck && pnpm test && pnpm spec:test && pnpm check:builds && pnpm check:examples",
+    "prepare": "husky",
+    "check:builds": "pnpm build && node scripts/check-builds.mjs",
+    "check:examples": "pnpm -r --filter \"./apps/*\" build"
   },
   "lint-staged": {
     "*.{ts,mjs,js}": [

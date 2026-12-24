@@ -9,7 +9,10 @@
     "paths": {
       "@paisakit/core": ["./packages/core/src/index.ts"],
       "@paisakit/testing": ["./packages/testing/src/index.ts"],
-      "@paisakit/ubl": ["./packages/ubl/src/index.ts"]
+      "@paisakit/ubl": ["./packages/ubl/src/index.ts"],
+      "@paisakit/express": ["./packages/express/src/index.ts"],
+      "@paisakit/next": ["./packages/next/src/index.ts"],
+      "@paisakit/nestjs": ["./packages/nestjs/src/index.ts"]
     }
   },
   "include": ["packages/*/src", "packages/*/test", "spec/runner/*.d.mts"]

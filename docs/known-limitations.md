@@ -54,15 +54,14 @@ Status: open. Priority: high.
 
 Status: open. Priority: medium.
 
-**What happens.** The one refund tried on the demo sandbox account, on a paid order, was refused.
+**What happens.** A refund of a paid order on the demo sandbox account is refused with code `6888`, "Not enough captured amount". An unpaid order is refused with code `6837`.
 
-**The problem.** A successful refund has only been seen against the mock gateway. `refund` also does not return the bank's response code, so the reason for a refusal cannot be seen from code.
+**The problem.** A successful refund has only been seen against the mock gateway. Finalization reports nothing left to capture, so the payment was captured. The likely reason is that the amount is not yet settled to the merchant, which we have not confirmed.
 
 **Today.** Refunds are off by default.
 
-**Planned fix.** Ask the bank to enable refunds on a test account, and add the response code to the refund result.
+**Planned fix.** Ask the bank when a payment can be refunded, and test one after it has settled.
 
 **Done when.**
 
 - A refund succeeds in the sandbox.
-- A refused refund reports the bank's code.

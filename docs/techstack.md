@@ -5,9 +5,9 @@ Live reference for what PaisaKit runs on today. Versions reflect the current `pa
 ## Architecture
 
 - **Monorepo** — pnpm workspaces. Build order from TypeScript project references (`tsc -b`). No Turborepo for now, see [ADR 0002](adr/0002-monorepo-and-tooling.md).
-- **Packages** — `packages/core`, `packages/testing`, `packages/ubl`. Provider and adapter packages are added in later tickets.
+- **Packages** — `packages/core`, `packages/testing`, `packages/ubl`, `packages/express`, `packages/next`, `packages/nestjs`. Provider and adapter packages are added in later tickets.
 - **Spec** — `spec/`, plain JSON, not a workspace package.
-- **Distribution** — npm packages under the `@paisakit` scope. MIT licensed. ESM only for now.
+- **Distribution** — npm packages under the `@paisakit` scope. MIT licensed. ESM and CommonJS.
 - **Not a service** — the SDK runs on the merchant's server. There is no hosted component.
 
 ## Language and runtime
@@ -17,7 +17,7 @@ Live reference for what PaisaKit runs on today. Versions reflect the current `pa
 | Language        | TypeScript (pinned to 6.0)     | 6.0                     |
 | Runtime         | Node.js                        | 20+ (CI: 20, 22 and 24) |
 | Package manager | pnpm                           | 10.33                   |
-| Module format   | ESM (`NodeNext`)               | —                       |
+| Module format   | ESM and CommonJS               | —                       |
 | HTTP            | Global `fetch` (Node built-in) | —                       |
 | Crypto          | `node:crypto`                  | —                       |
 | Mock server     | `node:http`                    | —                       |
@@ -72,12 +72,11 @@ All three are thin wrappers over the shared callback handler.
 
 ## Not yet on the stack
 
-| Want                                | Likely tool                 | When                            |
-| ----------------------------------- | --------------------------- | ------------------------------- |
-| MCP server for coding agents        | `@modelcontextprotocol/sdk` | Phase 2                         |
-| Python SDK (FastAPI, Django, Flask) | Python package in `python/` | Phase 2                         |
-| HBL and more banks                  | New provider packages       | Phase 2                         |
-| WordPress and Shopify plugins       | Separate plugin projects    | Future                          |
-| Durable callback dedupe store       | Redis or database adapter   | Before merchants scale out      |
-| Dual ESM and CommonJS build         | Build step per package      | Before the NestJS adapter ships |
-| Task caching                        | Turborepo                   | If CI gets slow                 |
+| Want                                | Likely tool                 | When                       |
+| ----------------------------------- | --------------------------- | -------------------------- |
+| MCP server for coding agents        | `@modelcontextprotocol/sdk` | Phase 2                    |
+| Python SDK (FastAPI, Django, Flask) | Python package in `python/` | Phase 2                    |
+| HBL and more banks                  | New provider packages       | Phase 2                    |
+| WordPress and Shopify plugins       | Separate plugin projects    | Future                     |
+| Durable callback dedupe store       | Redis or database adapter   | Before merchants scale out |
+| Task caching                        | Turborepo                   | If CI gets slow            |

@@ -42,6 +42,7 @@ export type {
   HttpResult,
 } from "./http.js";
 
+export { checkoutResponse } from "./checkout-response.js";
 export { MemoryDedupeStore, createCallbackHandler, parseBody } from "./callback.js";
 export type {
   CallbackDedupeStore,

@@ -1,0 +1,21 @@
+{
+  "name": "paisakit-example-next",
+  "version": "0.0.0",
+  "private": true,
+  "description": "UBL checkout with the PaisaKit Next.js adapter.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "dev": "node --env-file=../../.env.local node_modules/next/dist/bin/next dev -p 3000",
+    "start": "node --env-file=../../.env.local node_modules/next/dist/bin/next start -p 3000"
+  },
+  "dependencies": {
+    "@paisakit/core": "workspace:*",
+    "@paisakit/next": "workspace:*",
+    "@paisakit/ubl": "workspace:*",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}
