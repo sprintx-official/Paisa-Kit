@@ -3,6 +3,7 @@ import { Money, createCallbackHandler } from "../packages/core/dist/index.js";
 import { createUblProvider } from "../packages/ubl/dist/index.js";
 
 const PORT = 3000;
+const print = (line) => process.stdout.write(`${line}\n`);
 const origin = `http://localhost:${PORT}`;
 const refundsEnabled = process.env.UBL_TRY_REFUND === "1";
 
@@ -19,6 +20,9 @@ const paid = new Map();
 const handle = createCallbackHandler({
   provider: ubl,
   onPayment: (payment) => {
+    print(
+      `payment ${payment.orderId}: ${payment.status} ${payment.providerCode ?? ""} approval=${payment.approvalCode ?? "none"} ${payment.message ?? ""}`,
+    );
     if (payment.status === "paid") paid.set(payment.orderId, payment);
   },
   redirectTo: (payment) =>
@@ -60,7 +64,7 @@ async function route(req, res) {
       query: Object.fromEntries(url.searchParams),
       rawBody: Buffer.concat(chunks).toString("utf8"),
     });
-    console.log("return ->", answer.status, answer.headers.location ?? answer.body);
+    print(`return -> ${answer.status} ${answer.headers.location ?? answer.body}`);
     res.writeHead(answer.status, answer.headers);
     return res.end(answer.body);
   }
@@ -73,8 +77,8 @@ async function route(req, res) {
       amount: payment.amount,
       originalAmount: payment.amount,
     });
-    console.log("refund ->", result.status);
-    return page(res, `Refund: ${result.status}`);
+    print(`refund -> ${result.status} ${result.providerCode ?? ""} ${result.message ?? ""}`);
+    return page(res, escape(`Refund: ${result.status} ${result.message ?? ""}`));
   }
   if (url.pathname === "/done") {
     const order = url.searchParams.get("order") ?? "";
@@ -89,7 +93,7 @@ async function route(req, res) {
 
 createServer((req, res) => {
   route(req, res).catch((error) => {
-    console.error(error.code ?? "", error.message, error.details ?? "");
+    print(`${error.code ?? ""} ${error.message}`);
     res.writeHead(500).end("Something went wrong. See the terminal.");
   });
-}).listen(PORT, "127.0.0.1", () => console.log(`Open ${origin}`));
+}).listen(PORT, "127.0.0.1", () => print(`Open ${origin}`));
