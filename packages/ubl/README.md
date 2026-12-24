@@ -108,14 +108,15 @@ A `PaisaKitError` with `CONFIG_ERROR`, `VALIDATION_ERROR`, `NETWORK_ERROR` (no a
 
 Checked on the demo account in December 2026.
 
-| Case                                       | Result                   |
-| ------------------------------------------ | ------------------------ |
-| PKR checkout and successful card payment   | `paid`, code `0`         |
-| Finalization called twice for a paid order | `paid` both times        |
-| Declined card (not sufficient funds)       | `failed`, code `51`      |
-| Customer pressed Cancel                    | `cancelled`, code `6824` |
-| Finalization without paying                | `failed`, code `6820`    |
-| Finalization of an unknown transaction     | `failed`, code `6804`    |
-| Refund                                     | Refused                  |
+| Case                                       | Result                                            |
+| ------------------------------------------ | ------------------------------------------------- |
+| PKR checkout and successful card payment   | `paid`, code `0`                                  |
+| Finalization called twice for a paid order | `paid` both times                                 |
+| Declined card (not sufficient funds)       | `failed`, code `51`                               |
+| Customer pressed Cancel                    | `cancelled`, code `6824`                          |
+| Finalization without paying                | `failed`, code `6820`                             |
+| Finalization of an unknown transaction     | `failed`, code `6804`                             |
+| Refund of a paid order                     | Refused, code `6888` "Not enough captured amount" |
+| Refund of an unpaid order                  | Refused, code `6837`                              |
 
-An approval code was returned for the paid payment. Not yet checked: a pending result and a successful refund.
+An approval code was returned for each paid payment. The same results were seen through the Express, Next.js and NestJS adapters. Not yet checked: a pending result and a successful refund.

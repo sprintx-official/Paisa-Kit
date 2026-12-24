@@ -42,3 +42,4 @@ What gets easier, what gets harder, and what is left open.
 | [0009](0009-agent-guardrails-and-secret-scanning.md)   | Agent guardrails and secret scanning              |
 | [0010](0010-release-and-versioning.md)                 | Release and versioning                            |
 | [0011](0011-ubl-return-and-finalization.md)            | UBL: signed return URL and finalization           |
+| [0012](0012-adapters-and-dual-builds.md)               | Adapters and dual ESM and CommonJS builds         |
