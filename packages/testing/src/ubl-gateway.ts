@@ -51,6 +51,9 @@ export async function createMockUblGateway(): Promise<MockUblGateway> {
       orders.set(id, { orderId: String(payload["OrderID"]), amount: String(payload["Amount"]) });
       return { ResponseCode: code, TransactionID: id, PaymentPortal: `${url}/portal` };
     }
+    if (operation === "Refund" && code !== "0") {
+      return { ResponseCode: code, ResponseDescription: "Not approved" };
+    }
     const order = orders.get(String(payload["TransactionID"]));
     if (!order) return { ResponseCode: "6000", ResponseDescription: "Unknown transaction" };
     if (code !== "0") return { ResponseCode: code, ResponseDescription: "Not approved" };

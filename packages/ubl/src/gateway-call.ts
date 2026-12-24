@@ -79,3 +79,19 @@ export function assertOrderId(orderId: string): void {
     throw new PaisaKitError("VALIDATION_ERROR", "UBL order ids are 1 to 16 printable characters");
   }
 }
+
+/**
+ * Reads the bank's description and approval code from a response.
+ * @param answer - The gateway answer.
+ * @returns Only the fields the response has.
+ */
+export function details(answer: UblAnswer): { message?: string; approvalCode?: string } {
+  const message = answer.fields["ResponseDescription"];
+  const approvalCode = answer.fields["ApprovalCode"];
+  return {
+    ...(typeof message === "string" && message ? { message } : {}),
+    ...(answer.code === "0" && typeof approvalCode === "string" && approvalCode
+      ? { approvalCode }
+      : {}),
+  };
+}

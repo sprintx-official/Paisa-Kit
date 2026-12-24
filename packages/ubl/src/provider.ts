@@ -9,7 +9,7 @@ import {
   type VerifiedPayment,
 } from "@paisakit/core";
 import { resolveConfig, type ResolvedConfig, type UblConfig } from "./config.js";
-import { assertOrderId, callGateway, sameAmount, statusOf } from "./gateway-call.js";
+import { assertOrderId, callGateway, details, sameAmount, statusOf } from "./gateway-call.js";
 import { readSignedOrder, signReturnUrl } from "./return-url.js";
 
 function paymentPage(value: unknown, config: ResolvedConfig): string {
@@ -54,6 +54,7 @@ async function createCheckout(
     provider: "ubl",
     orderId: input.orderId,
     status: "created",
+    providerTransactionId: transactionId,
     redirect: {
       url: paymentPage(answer.fields["PaymentPortal"], config),
       method: "POST",
@@ -80,7 +81,7 @@ async function verifyReturn(
     providerTransactionId: transactionId,
     status: answer ? statusOf(answer.code) : "pending",
   };
-  if (answer) payment.providerCode = answer.code;
+  if (answer) Object.assign(payment, { providerCode: answer.code }, details(answer));
   if (
     payment.status === "paid" &&
     (answer?.fields["OrderID"] !== order.orderId ||
@@ -112,6 +113,7 @@ async function refund(config: ResolvedConfig, input: RefundInput): Promise<Refun
     orderId: input.orderId,
     amount: input.amount,
     status: status === "paid" ? "refunded" : status === "pending" ? "pending" : "failed",
+    ...(answer ? { providerCode: answer.code, ...details(answer) } : {}),
   };
 }
 
