@@ -70,6 +70,20 @@ Provider details that are not confirmed are tracked by the maintainers. Do not g
 
 All three are thin wrappers over the shared callback handler.
 
+## Docs site
+
+`apps/docs`, a private app exported as static files. See [ADR 0013](adr/0013-docs-site.md).
+
+| Purpose          | Tool                 | Version |
+| ---------------- | -------------------- | ------- |
+| Framework        | Next.js, React       | 16 / 19 |
+| Docs layout, MDX | Fumadocs             | 17 / 16 |
+| Styling          | Tailwind CSS         | 4       |
+| Search           | FlexSearch           | 0.8     |
+| Icons            | Lucide, Simple Icons | 1 / 16  |
+
+It needs Node 22.15 or newer.
+
 ## Not yet on the stack
 
 | Want                                | Likely tool                 | When                       |

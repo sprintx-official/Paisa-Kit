@@ -23,14 +23,15 @@ packages/
 docs/adr/        decision records: why things are the way they are
 docs/known-limitations.md   shortcuts we plan to fix
 docs/scope.md    what PaisaKit covers and what it does not
-apps/            example apps for each adapter (docs site later)
+apps/            example apps for each adapter, and the docs site
 ```
 
 Planned next: `jazzcash` and `easypaisa` provider packages.
 
 ## Develop
 
-Requires Node 20+ and pnpm.
+Requires Node 20+ and pnpm. The docs site needs Node 22.15+: run `pnpm --filter paisakit-docs dev` and open
+http://localhost:3001.
 
 ```
 pnpm install
