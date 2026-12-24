@@ -1,0 +1,32 @@
+---
+title: Errors
+description: What PaisaKit throws and what to do about it.
+---
+
+Every error PaisaKit throws is a `PaisaKitError` with a stable `code`. Decide with the code, not the
+message.
+
+<CodeSample name="errors" />
+
+| Code | Meaning |
+| --- | --- |
+| `CONFIG_ERROR` | Configuration is missing or wrong, or it would weaken security |
+| `VALIDATION_ERROR` | Your input is invalid, such as an amount or an order id |
+| `NETWORK_ERROR` | A transport failure that is known to be definite |
+| `TLS_ERROR` | The provider's certificate could not be verified |
+| `SIGNATURE_INVALID` | A signature did not match |
+| `PROVIDER_ERROR` | The provider answered with an error |
+| `UNSUPPORTED_OPERATION` | The provider cannot do this |
+
+## A timeout is not always an error
+
+When a charge, verification or refund gets no answer, the result is `pending`, not an exception. The
+money may have moved. See [Payment states](/docs/payment-states).
+
+Creating a checkout is different. The customer has not paid yet, so the UBL provider throws
+`NETWORK_ERROR` when the bank does not answer.
+
+## Operations a provider lacks
+
+Check `provider.capabilities` before calling `getStatus`, `payWithWallet` or `refund`. A method the
+provider does not have is left undefined.

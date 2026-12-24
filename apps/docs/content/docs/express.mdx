@@ -1,0 +1,31 @@
+---
+title: Express
+description: Use PaisaKit in an Express 4 or 5 application.
+---
+
+`@paisakit/express` has two functions.
+
+| Function | What it does |
+| --- | --- |
+| `paymentReturn(handle, options?)` | A route handler for the provider's callback or the returning customer |
+| `sendToPayment(res, redirect)` | Sends the customer to the payment page |
+
+## Example
+
+<CodeSample name="express" />
+
+Mount the return route with `app.all`, because providers differ in the method they use.
+
+## Body parsers
+
+The route works with or without `express.json()` and `express.urlencoded()`. When a parser has
+already read the body, the text is rebuilt from the parsed values. If a provider signs the raw body,
+register this route before the parsers.
+
+## Body size
+
+A body over 100000 bytes gets a 413. Change the limit with `limitBytes`:
+
+```ts
+app.all("/payments/return", paymentReturn(handle, { limitBytes: 20_000 }));
+```

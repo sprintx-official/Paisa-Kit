@@ -1,0 +1,22 @@
+---
+title: NestJS
+description: Use PaisaKit in a NestJS 11 or 12 application.
+---
+
+`@paisakit/nestjs` adds the return route as a module. It works on the Express platform, not Fastify.
+
+| Export | What it does |
+| --- | --- |
+| `PaisaKitModule.forReturn` | Adds the route with a ready handler |
+| `PaisaKitModule.forReturnAsync` | Adds the route with a handler built from your services |
+| `sendToPayment(res, redirect)` | Sends the customer to the payment page |
+
+## A ready handler
+
+<CodeSample name="nestjs" />
+
+## A handler that uses your services
+
+<CodeSample name="nestjsAsync" />
+
+`path` is the route that receives the return. Both methods accept `limitBytes`.

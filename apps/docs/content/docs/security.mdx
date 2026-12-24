@@ -1,0 +1,36 @@
+---
+title: Security rules
+description: What the SDK guarantees and what is still your job.
+---
+
+## What the SDK keeps
+
+| Rule | What it means for you |
+| --- | --- |
+| Certificate checking is always on | There is no option to turn it off. Requests are refused while `NODE_TLS_REJECT_UNAUTHORIZED=0` is set |
+| HTTPS only | Plain HTTP is accepted only for a local address in the sandbox |
+| A timeout means `pending` | An unclear result is never reported as failed |
+| Nothing is retried | A charge or refund is sent once |
+| Redirects are not followed | A request goes only where it was addressed |
+| Only verified results reach you | `onPayment` receives nothing the provider module has not confirmed |
+| Logs are redacted | Keys, passwords, CNIC and mobile numbers are masked before anything is written |
+
+## What is still your job
+
+- Keep credentials in environment variables or a secret store, never in code.
+- Serve your return URL over HTTPS.
+- Change an order only if its current status allows it.
+- Use a shared duplicate store when you run more than one server.
+
+## Logging
+
+<CodeSample name="logger" />
+
+The logger writes one JSON line per entry to standard error. Pass `sink` to send entries elsewhere.
+They arrive already redacted.
+
+## UBL return URL
+
+The UBL provider adds the order id, the amount and a signature to your return URL, and rejects a
+return where any of them changed. Keep your own query values out of the names `pk_order`,
+`pk_amount` and `pk_sig`.

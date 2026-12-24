@@ -1,0 +1,34 @@
+---
+title: Sandbox testing
+description: Test against the provider's own test system.
+---
+
+The sandbox is the provider's test system. You need test credentials from the provider.
+
+## Settings
+
+Providers use the sandbox unless you set `environment: "production"`. Production also needs the
+`baseUrl` the bank gives you.
+
+| Variable in our examples | What it is |
+| --- | --- |
+| `UBL_CUSTOMER` | The customer id from the bank |
+| `UBL_USERNAME` | The API user name |
+| `UBL_PASSWORD` | The API password |
+| `UBL_BASE_URL` | Only when the bank gives you a different address |
+
+Keep real values out of your repository.
+
+## Try an example app
+
+The repository has one app per framework: `apps/express-example`, `apps/next-example` and
+`apps/nestjs-example`. Each README says how to run it. Card numbers for the bank's test page come
+from the bank.
+
+## What to check before going live
+
+- A successful payment marks the order paid once.
+- A declined card does not.
+- A cancelled payment returns the customer to checkout.
+- Opening the return page again does not ship the order twice.
+- An unfinished payment stays `pending`.

@@ -1,0 +1,20 @@
+---
+title: Before you go live
+description: Two things to plan for before you take real payments.
+---
+
+## UBL has no status check
+
+A UBL payment is confirmed only when the customer's browser returns. If they never return, or the
+bank does not answer, the order stays `pending`.
+
+**What to do:** check orders that stay `pending` in the bank's merchant portal before you cancel or
+ship them.
+
+## More than one server needs a shared store
+
+The callback handler remembers handled events in the memory of one process. With more than one
+server, or after a restart, a repeated callback can be handled again.
+
+**What to do:** pass your own shared `store`, as described in [Payment flow](/docs/payment-flow), and
+change an order only if it is not already paid.

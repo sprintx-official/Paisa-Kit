@@ -1,0 +1,26 @@
+---
+title: Contributing
+description: How to set up the repository and send a change.
+---
+
+## Set up
+
+```bash
+pnpm install
+pnpm check
+```
+
+`pnpm check` runs linting, formatting, unused code, type checking, tests and the spec examples.
+
+## Send a change
+
+- Work on a `feature/<name>` or `fix/<name>` branch. You cannot commit to `main`.
+- Write commits as `type: short message`, in lowercase, at most 60 characters.
+- Keep a pull request to one concern and about 400 changed lines.
+- A change to behaviour or a public API needs tests and a changeset (`pnpm changeset`).
+- Every pull request needs one approval from someone other than the author.
+
+Code comments are not allowed. Exports of the packages need JSDoc.
+
+The full rules are in
+[CONTRIBUTING.md](https://github.com/sprintx-official/Paisa-Kit/blob/main/CONTRIBUTING.md).

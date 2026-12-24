@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+
+@theme inline {
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+  --color-fd-background: #fff;
+  --color-fd-card: #fafafa;
+  --color-fd-warning: #171717;
+}
+
+.dark {
+  --color-fd-background: #000;
+  --color-fd-card: #0a0a0a;
+  --color-fd-secondary: #111;
+  --color-fd-muted: #111;
+  --color-fd-border: #232323;
+  --color-fd-warning: #ededed;
+}
+
+#nd-notebook-layout {
+  --fd-layout-width: 90rem;
+}
+
+#nd-subnav {
+  grid-column: 1 / -1;
+  contain: inline-size;
+}
+
+#nd-subnav [data-header-body] {
+  padding-inline: max(1rem, calc((100% - var(--fd-layout-width)) / 2 + 1rem));
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--color-fd-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-fd-border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-color: var(--color-fd-background);
+  box-shadow: inset 0 0 120px 60px var(--color-fd-background);
+}
+
+.code-window figure {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+figure.shiki {
+  background: var(--color-fd-card);
+  border-radius: 0.75rem;
+  box-shadow: none;
+}
+
+pre code {
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.prose table {
+  background: transparent;
+  font-size: 0.875rem;
+}
+
+.prose thead {
+  background: var(--color-fd-card);
+}
+
+.prose a:not([data-card]) {
+  text-decoration-color: var(--color-fd-primary);
+  text-underline-offset: 3px;
+}

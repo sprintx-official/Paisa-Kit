@@ -13,6 +13,11 @@
     "packages/express": {
       "project": ["src/**/*.ts"],
       "ignoreDependencies": ["express4"]
+    },
+    "apps/docs": {
+      "entry": ["samples/*.ts"],
+      "project": ["app/**/*.{ts,tsx}", "components/**/*.tsx", "lib/**/*.{ts,tsx}", "samples/*.ts"],
+      "ignoreDependencies": ["tailwindcss"]
     }
   }
 }

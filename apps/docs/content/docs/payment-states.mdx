@@ -1,0 +1,33 @@
+---
+title: Payment states
+description: What each status means and what your app should do.
+---
+
+Every provider reports the same states.
+
+| Status | Meaning | What to do |
+| --- | --- | --- |
+| `paid` | The provider confirmed the payment | Fulfil the order |
+| `pending` | The result is not known yet | Wait, then check with the provider |
+| `failed` | The payment did not go through | Let the customer try again |
+| `cancelled` | The customer cancelled | Return them to checkout |
+| `refunded` | The money was returned | Record the refund |
+
+## Pending is not failed
+
+A timeout or an unclear answer is `pending`. The money may already have left the customer's account,
+so do not cancel the order, and do not charge again automatically.
+
+## Allowed changes
+
+A provider module can report `created` for a payment that has only been set up.
+
+| From | Can become |
+| --- | --- |
+| `created` | `pending`, `paid`, `failed`, `cancelled` |
+| `pending` | `paid`, `failed`, `cancelled` |
+| `paid` | `refunded` |
+| `failed`, `cancelled`, `refunded` | Nothing. These are final |
+
+`canTransition(from, to)` answers the same question in code, and `isTerminalStatus(status)` tells
+you whether a status is final. Use them so that a late `pending` never overwrites `paid`.

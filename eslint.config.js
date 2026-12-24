@@ -6,7 +6,16 @@ import tseslint from "typescript-eslint";
 import noComments from "./scripts/eslint/no-comments.js";
 
 export default tseslint.config(
-  { ignores: ["**/dist/**", "**/node_modules/**", "**/coverage/**", "**/.next/**"] },
+  {
+    ignores: [
+      "**/dist/**",
+      "**/node_modules/**",
+      "**/coverage/**",
+      "**/.next/**",
+      "**/out/**",
+      "**/next-env.d.ts",
+    ],
+  },
 
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -63,6 +72,12 @@ export default tseslint.config(
   {
     files: ["spec/runner/run.mjs", "scripts/**/*.mjs", "commitlint.config.js"],
     rules: { "no-console": "off" },
+  },
+
+  {
+    files: ["apps/docs/samples/*.cjs"],
+    languageOptions: { sourceType: "commonjs" },
+    rules: { "@typescript-eslint/no-require-imports": "off" },
   },
 
   prettier,

@@ -1,0 +1,27 @@
+{
+  "pages": [
+    "---Getting started---",
+    "index",
+    "installation",
+    "quickstart",
+    "---Concepts---",
+    "payment-flow",
+    "payment-states",
+    "errors",
+    "money",
+    "security",
+    "---Providers---",
+    "providers",
+    "---Adapters---",
+    "express",
+    "nextjs",
+    "nestjs",
+    "---Testing---",
+    "fake-server",
+    "sandbox",
+    "---Project---",
+    "contributing",
+    "security-reporting",
+    "before-you-go-live"
+  ]
+}

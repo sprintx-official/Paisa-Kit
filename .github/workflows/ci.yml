@@ -29,6 +29,9 @@ jobs:
       - run: pnpm spec:test
       - run: pnpm check:builds
       - run: pnpm check:examples
+        if: matrix.node != 20
+      - run: pnpm -r --filter "./apps/*" --filter "!paisakit-docs" build
+        if: matrix.node == 20
 
   conventions:
     if: github.event_name == 'pull_request'
