@@ -1,0 +1,24 @@
+---
+title: Next.js
+description: Use PaisaKit in the Next.js App Router.
+---
+
+`@paisakit/next` has two functions.
+
+| Function | What it does |
+| --- | --- |
+| `paymentReturn(handle, options?)` | A route handler for the provider's callback or the returning customer |
+| `sendToPayment(redirect)` | Returns the response that sends the customer to the payment page |
+
+## The return route
+
+Export the handler for the methods your provider uses. UBL sends the customer back with a POST.
+
+<CodeSample name="nextReturn" />
+
+## Starting a payment
+
+<CodeSample name="nextCheckout" />
+
+A body over 100000 bytes gets a 413. Change the limit with `limitBytes`. Only the App Router is
+supported.

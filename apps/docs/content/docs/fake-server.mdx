@@ -1,0 +1,39 @@
+---
+title: Fake server
+description: Test the whole flow on your machine, with no bank account.
+---
+
+`@paisakit/testing` starts a fake provider on localhost.
+
+## Test your payment logic
+
+`createMockGateway` and `createMockProvider` give you a provider that behaves by the SDK's rules.
+
+<CodeSample name="fakeServer" />
+
+| Scenario | What happens |
+| --- | --- |
+| `success` | A paid result |
+| `failure` | A failed result |
+| `cancel` | A cancelled result |
+| `timeout` | No answer |
+| `tampered_hash` | A signature that does not match |
+| `duplicate_callback` | `sendCallback` delivers the same result twice |
+
+`gateway.sendCallback(orderId, url)` posts the result to a running server.
+`gateway.chargeCount(orderId)` lets a test check that a charge was not sent twice.
+
+## Test the UBL provider
+
+`createMockUblGateway` answers in the shape of the UBL gateway, so the real `@paisakit/ubl` code
+runs against it.
+
+<CodeSample name="fakeUbl" />
+
+The outcomes are `success`, `declined`, `cancelled`, `pending`, `timeout`, `server_error`,
+`wrong_order` and `wrong_amount`.
+
+<Callout type="warn" title="A fake is not the bank">
+It copies the shape of requests and responses, not the bank's behaviour. Test in the sandbox before
+you go live.
+</Callout>
