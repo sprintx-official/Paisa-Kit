@@ -12,7 +12,8 @@ const { saveOrder, ubl } = require("./shop.cjs");
 const handle = createCallbackHandler({
   provider: ubl,
   onPayment: (payment) => saveOrder(payment),
-  redirectTo: (payment) => `/orders/${payment?.orderId}`,
+  redirectTo: (payment) =>
+    payment ? `/orders/${payment.orderId}` : "/payment-problem",
 });
 
 const app = express();

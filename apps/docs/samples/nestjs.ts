@@ -8,7 +8,8 @@ import { saveOrder, ubl } from "./shop.js";
 const handler = createCallbackHandler({
   provider: ubl,
   onPayment: (payment) => saveOrder(payment),
-  redirectTo: (payment) => `/orders/${payment?.orderId}`,
+  redirectTo: (payment) =>
+    payment ? `/orders/${payment.orderId}` : "/payment-problem",
 });
 
 @Module({
