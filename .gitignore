@@ -16,3 +16,5 @@ coverage/
 provider-docs/
 .next/
 next-env.d.ts
+out/
+apps/docs/AGENTS.md
