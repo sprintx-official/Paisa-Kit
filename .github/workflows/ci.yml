@@ -27,6 +27,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm spec:test
+      - run: pnpm check:builds
+      - run: pnpm check:examples
 
   conventions:
     if: github.event_name == 'pull_request'

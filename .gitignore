@@ -14,3 +14,5 @@ coverage/
 
 *.pdf
 provider-docs/
+.next/
+next-env.d.ts
