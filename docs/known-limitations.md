@@ -42,7 +42,7 @@ Status: open. Priority: high.
 
 **The problem.** If the customer never returns, or finalization gets no answer, the order stays `pending` with no way to ask the bank from code.
 
-**Today.** The merchant checks the payment in the bank's merchant portal.
+**Today.** The merchant checks the payment in the bank's merchant portal. The guide's list query, `QueryTransactionsByLastState`, was tried in the sandbox. Its rows carry the last step reached and no approved or declined field, so it cannot safely confirm a payment.
 
 **Planned fix.** Add `getStatus` once the bank's Query Transaction document is available.
 

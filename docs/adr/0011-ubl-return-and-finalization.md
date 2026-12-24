@@ -16,9 +16,11 @@ status query is described in a separate document that we do not have.
   reports match. A mismatch is rejected.
 - No answer, a server error or an unreadable reply is `pending`. So are the codes that mean the
   result is not yet known (58, 62, 118, 199, 210, 999), and codes that point to success without
-  being `0` (000, 200, 121). Other codes are `failed`.
+  being `0` (000, 200, 121). A code meaning the customer cancelled
+  (112 from the guide, 6824 seen in the sandbox) is `cancelled`. Other codes are `failed`.
 - Each call is sent once.
-- Status check is not offered. Refunds are full amount only and off until the merchant enables them.
+- Status check is not offered, and is not built on the list query: its rows do not say whether a
+  payment was approved. Refunds are full amount only and off until the merchant enables them.
 - Production has no default gateway URL, because we cannot confirm it for every merchant.
 - The callback handler gets an optional `redirectTo`, because the reply is seen by the customer.
 
