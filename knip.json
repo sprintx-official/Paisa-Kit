@@ -9,6 +9,10 @@
     },
     "packages/*": {
       "project": ["src/**/*.ts"]
+    },
+    "packages/express": {
+      "project": ["src/**/*.ts"],
+      "ignoreDependencies": ["express4"]
     }
   }
 }
