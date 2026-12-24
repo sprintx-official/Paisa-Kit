@@ -5,7 +5,8 @@ import { saveOrder, ubl } from "./shop.js";
 const handle = createCallbackHandler({
   provider: ubl,
   onPayment: (payment) => saveOrder(payment),
-  redirectTo: (payment) => `/orders/${payment?.orderId}`,
+  redirectTo: (payment) =>
+    payment ? `/orders/${payment.orderId}` : "/payment-problem",
 });
 
 export const POST = paymentReturn(handle);
@@ -14,7 +15,7 @@ export async function GET() {
   const checkout = await ubl.createCheckout({
     orderId: "ORD-1001",
     amount: Money.fromMajor("500.00"),
-    returnUrl: "https://shop.example/payments/return",
+    returnUrl: "https://shop.example/checkout",
   });
   return sendToPayment(checkout.redirect);
 }

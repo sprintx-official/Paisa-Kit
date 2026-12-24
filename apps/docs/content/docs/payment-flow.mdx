@@ -45,7 +45,8 @@ The adapters only translate requests and responses.
 | Verification or `onPayment` failed | 500 |
 
 With `redirectTo` set, the customer gets a 303 redirect instead of these, except for 405. When
-the request was rejected, `redirectTo` is called without a payment.
+the request was rejected, or verification or `onPayment` failed, `redirectTo` is called without a
+payment.
 
 ## Repeated callbacks
 

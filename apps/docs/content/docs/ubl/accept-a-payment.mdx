@@ -1,0 +1,43 @@
+---
+title: Accept a payment
+description: Start a checkout, send the customer to UBL and handle their return.
+---
+
+## Start the checkout
+
+<CodeSample name="ublCheckout" />
+
+| Input | Rule |
+| --- | --- |
+| `orderId` | 1 to 16 printable characters |
+| `amount` | A `Money` value above zero |
+| `returnUrl` | A full URL on your site |
+| `description` | Optional. Shown to the customer, cut to 25 characters |
+
+Save the transaction id with your order before you redirect. You need it to find the payment in the
+bank's merchant portal, and to refund it.
+
+## Send the customer to UBL
+
+UBL expects a form `POST`, not a plain link. The adapters build that form for you with
+`sendToPayment`. Without an adapter, submit `redirect.fields` to `redirect.url` yourself.
+
+## Handle the return
+
+UBL sends the customer back to your `returnUrl`. The provider then asks the bank what happened, so
+the result never comes from what the browser says.
+
+<CodeSample name="ublReturn" />
+
+The order id and amount travel on the return URL, signed with your API password. If anyone changes
+them, or the bank reports a different order or amount, the handler rejects the request and
+`onPayment` does not run. `redirectTo` then receives no payment.
+
+## Add the route
+
+Connect the handler to the framework you use.
+
+<CodeSample name="routes" />
+
+`onPayment` can run again for an order, for example after a restart or on a second server. Never
+move an order that is already `paid` to another state.
