@@ -78,6 +78,10 @@ export interface CallbackHandlerOptions {
   onPayment: (payment: VerifiedPayment) => void | Promise<void>;
   store?: CallbackDedupeStore;
   logger?: Logger;
+  /**
+   * Set this when the provider returns the customer's own browser to the callback URL. The handler then answers with a 303 redirect to the returned page instead of JSON. The argument is missing when the request was rejected or could not be handled.
+   */
+  redirectTo?: (payment?: VerifiedPayment) => string;
 }
 
 /** Handles one callback request from an adapter and returns the response to send. */
@@ -92,13 +96,24 @@ function reply(status: number, state: string): CallbackResponse {
 /**
  * Creates the shared callback handler used by the framework adapters.
  * The application's `onPayment` runs only for results the provider module verified. A bad signature gets 400, a repeated event is handled once, and a failing `onPayment` gets 500 so the provider delivers the event again.
- * @param options - The provider, the application's `onPayment`, and an optional duplicate store and logger.
+ * @param options - The provider, the application's `onPayment`, and an optional duplicate store, logger and `redirectTo`.
  * @returns A function that takes the adapter's callback input and returns the response to send.
  */
 export function createCallbackHandler(options: CallbackHandlerOptions): CallbackHandler {
-  const { provider, onPayment } = options;
+  const { provider, onPayment, redirectTo } = options;
   const store = options.store ?? new MemoryDedupeStore();
   const logger = options.logger ?? noopLogger;
+
+  function answer(status: number, state: string, payment?: VerifiedPayment): CallbackResponse {
+    if (redirectTo) {
+      try {
+        return { status: 303, headers: { location: redirectTo(payment) }, body: "" };
+      } catch (error) {
+        logger.error("redirectTo failed", { provider: provider.id, error });
+      }
+    }
+    return reply(status, state);
+  }
 
   return async function handleCallback(input: CallbackInput): Promise<CallbackResponse> {
     const method = input.method.toUpperCase();
@@ -116,22 +131,22 @@ export function createCallbackHandler(options: CallbackHandlerOptions): Callback
     } catch (error) {
       if (error instanceof PaisaKitError && error.code === "SIGNATURE_INVALID") {
         logger.warn("callback rejected: bad signature", { provider: provider.id });
-        return reply(400, "invalid");
+        return answer(400, "invalid");
       }
       if (error instanceof PaisaKitError && error.code === "VALIDATION_ERROR") {
         logger.warn("callback rejected: malformed", {
           provider: provider.id,
           message: error.message,
         });
-        return reply(400, "invalid");
+        return answer(400, "invalid");
       }
       logger.error("callback verification failed", { provider: provider.id, error });
-      return reply(500, "error");
+      return answer(500, "error");
     }
 
     if ((payment as { verified?: unknown }).verified !== true) {
       logger.error("provider returned an unverified result", { provider: provider.id });
-      return reply(500, "error");
+      return answer(500, "error");
     }
 
     const key = `${payment.provider}:${payment.orderId}:${payment.providerTransactionId ?? ""}:${payment.status}`;
@@ -140,7 +155,7 @@ export function createCallbackHandler(options: CallbackHandlerOptions): Callback
         provider: payment.provider,
         orderId: payment.orderId,
       });
-      return reply(200, "duplicate");
+      return answer(200, "duplicate", payment);
     }
 
     try {
@@ -148,9 +163,9 @@ export function createCallbackHandler(options: CallbackHandlerOptions): Callback
     } catch (error) {
       await store.release(key);
       logger.error("onPayment failed, provider may retry", { provider: payment.provider, error });
-      return reply(500, "error");
+      return answer(500, "error");
     }
-    return reply(200, "ok");
+    return answer(200, "ok", payment);
   };
 }
 

@@ -33,6 +33,8 @@ export interface CheckoutResult {
   provider: string;
   orderId: string;
   status: "created";
+  /** The provider's transaction id, when it has one already. Save it to look the payment up later. */
+  providerTransactionId?: string;
   redirect: RedirectInstruction;
 }
 
@@ -45,7 +47,10 @@ export interface PaymentResult {
   providerTransactionId?: string;
   /** The provider's own response code, for support and debugging. */
   providerCode?: string;
+  /** The provider's own description of the result. Show or log it, but decide with `status`. */
   message?: string;
+  /** The bank's authorization code. Keep it to raise a payment with the bank. */
+  approvalCode?: string;
 }
 
 /** A result the SDK confirmed with the provider. Only this type may be used to mark an order paid. */
@@ -84,6 +89,12 @@ export interface RefundResult {
   status: "refunded" | "pending" | "failed";
   refundId?: string;
   amount: Money;
+  /** The provider's own response code. */
+  providerCode?: string;
+  /** The provider's own description of the result. */
+  message?: string;
+  /** The bank's authorization code. */
+  approvalCode?: string;
 }
 
 /** What an adapter hands to the shared callback handler. Framework-neutral. */

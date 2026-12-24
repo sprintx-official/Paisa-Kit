@@ -33,3 +33,36 @@ Status: open. Priority: low.
 
 - The TLS test passes on a machine with no `openssl` installed.
 - The README no longer lists `openssl` as a requirement.
+
+## 3. UBL has no status check
+
+Status: open. Priority: high.
+
+**What happens.** A UBL payment is confirmed only when the customer's browser returns and finalization runs.
+
+**The problem.** If the customer never returns, or finalization gets no answer, the order stays `pending` with no way to ask the bank from code.
+
+**Today.** The merchant checks the payment in the bank's merchant portal. The guide's list query, `QueryTransactionsByLastState`, was tried in the sandbox. Its rows carry the last step reached and no approved or declined field, so it cannot safely confirm a payment.
+
+**Planned fix.** Add `getStatus` once the bank's Query Transaction document is available.
+
+**Done when.**
+
+- A pending payment can be resolved from code, shown by a test and a sandbox run.
+
+## 4. UBL refunds are not proven
+
+Status: open. Priority: medium.
+
+**What happens.** The one refund tried on the demo sandbox account, on a paid order, was refused.
+
+**The problem.** A successful refund has only been seen against the mock gateway. `refund` also does not return the bank's response code, so the reason for a refusal cannot be seen from code.
+
+**Today.** Refunds are off by default.
+
+**Planned fix.** Ask the bank to enable refunds on a test account, and add the response code to the refund result.
+
+**Done when.**
+
+- A refund succeeds in the sandbox.
+- A refused refund reports the bank's code.

@@ -1,0 +1,30 @@
+{
+  "specVersion": 1,
+  "provider": "ubl",
+  "vectors": [
+    {
+      "id": "amount-rupees",
+      "kind": "amount",
+      "inputs": { "amount": "500" },
+      "expected": { "minor": "50000", "decimal": "500.00" }
+    },
+    {
+      "id": "amount-paisa",
+      "kind": "amount",
+      "inputs": { "amount": "1234.50" },
+      "expected": { "minor": "123450", "decimal": "1234.50" }
+    },
+    {
+      "id": "amount-too-precise",
+      "kind": "amount",
+      "inputs": { "amount": "10.005" },
+      "expected": { "error": true }
+    },
+    {
+      "id": "amount-negative",
+      "kind": "amount",
+      "inputs": { "amount": "-1" },
+      "expected": { "error": true }
+    }
+  ]
+}

@@ -5,7 +5,7 @@ Live reference for what PaisaKit runs on today. Versions reflect the current `pa
 ## Architecture
 
 - **Monorepo** — pnpm workspaces. Build order from TypeScript project references (`tsc -b`). No Turborepo for now, see [ADR 0002](adr/0002-monorepo-and-tooling.md).
-- **Packages** — `packages/core`, `packages/testing`. Provider and adapter packages are added in later tickets.
+- **Packages** — `packages/core`, `packages/testing`, `packages/ubl`. Provider and adapter packages are added in later tickets.
 - **Spec** — `spec/`, plain JSON, not a workspace package.
 - **Distribution** — npm packages under the `@paisakit` scope. MIT licensed. ESM only for now.
 - **Not a service** — the SDK runs on the merchant's server. There is no hosted component.
