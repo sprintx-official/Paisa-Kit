@@ -8,15 +8,18 @@ export interface UblAnswer {
 }
 
 const PENDING_CODES = new Set(["0", "58", "62", "118", "121", "199", "200", "210", "999"]);
+const CANCELLED_CODES = new Set(["112", "6824"]);
 
 /**
  * Maps a response code to a payment status.
  * @param code - The gateway response code.
- * @returns `paid` for `0`, `pending` for unclear codes, otherwise `failed`.
+ * @returns `paid` for `0`, `cancelled` when the customer cancelled, `pending` for unclear codes, otherwise `failed`.
  */
 export function statusOf(code: string): PaymentStatus {
   if (code === "0") return "paid";
-  return PENDING_CODES.has(code.replace(/^0+(?=\d)/, "")) ? "pending" : "failed";
+  const plain = code.replace(/^0+(?=\d)/, "");
+  if (CANCELLED_CODES.has(plain)) return "cancelled";
+  return PENDING_CODES.has(plain) ? "pending" : "failed";
 }
 
 /**

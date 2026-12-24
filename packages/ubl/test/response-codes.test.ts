@@ -14,6 +14,10 @@ describe("UBL response codes", () => {
     expect(statusOf(code)).toBe("pending");
   });
 
+  it.each(["6824", "112", "0112"])("reports %s as cancelled by the customer", (code) => {
+    expect(statusOf(code)).toBe("cancelled");
+  });
+
   it.each(["51", "095", "6820", "6804"])("treats %s as failed", (code) => {
     expect(statusOf(code)).toBe("failed");
   });

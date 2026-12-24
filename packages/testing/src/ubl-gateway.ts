@@ -3,7 +3,14 @@ import type { AddressInfo, Socket } from "node:net";
 
 /** An outcome the UBL mock gateway can produce. */
 export type MockUblOutcome =
-  "success" | "declined" | "pending" | "timeout" | "server_error" | "wrong_order" | "wrong_amount";
+  | "success"
+  | "declined"
+  | "cancelled"
+  | "pending"
+  | "timeout"
+  | "server_error"
+  | "wrong_order"
+  | "wrong_amount";
 
 /** One request the UBL mock gateway received. */
 export interface MockUblRequest {
@@ -25,7 +32,11 @@ export interface MockUblGateway {
   close(): Promise<void>;
 }
 
-const CODES: Partial<Record<MockUblOutcome, string>> = { declined: "51", pending: "210" };
+const CODES: Partial<Record<MockUblOutcome, string>> = {
+  declined: "51",
+  cancelled: "6824",
+  pending: "210",
+};
 
 async function readJson(req: IncomingMessage): Promise<Record<string, unknown>> {
   const chunks: Buffer[] = [];

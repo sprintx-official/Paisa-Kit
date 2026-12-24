@@ -144,6 +144,7 @@ describe("UBL return and finalization", () => {
 
   it.each([
     ["declined", "failed"],
+    ["cancelled", "cancelled"],
     ["pending", "pending"],
     ["timeout", "pending"],
     ["server_error", "pending"],
