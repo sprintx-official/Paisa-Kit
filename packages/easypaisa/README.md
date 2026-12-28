@@ -2,7 +2,7 @@
 
 Unofficial PaisaKit provider for Easypaisa mobile account payments. Not affiliated with or endorsed by Easypaisa. It runs on your server with your own merchant account.
 
-Not yet tried against Easypaisa's sandbox. It is tested against a local mock gateway only.
+Not yet tried against Easypaisa's sandbox. It is tested against a local mock gateway only. It is not released to npm until that test passes.
 
 | Feature         | Supported |
 | --------------- | --------- |

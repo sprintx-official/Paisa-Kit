@@ -35,7 +35,12 @@ jobs:
       - name: Install an npm version with staged publishing
         run: npm install --global npm@11.21.3
       - name: Pack
-        run: pnpm -r --filter "./packages/*" pack --pack-destination "$RUNNER_TEMP/packs"
+        run: |
+          for dir in packages/*/; do
+            if [ "$(node -p "require('./${dir}package.json').private === true")" = "false" ]; then
+              pnpm --dir "$dir" pack --pack-destination "$RUNNER_TEMP/packs"
+            fi
+          done
       - name: Stage for approval
         run: |
           for tarball in "$RUNNER_TEMP"/packs/*.tgz; do

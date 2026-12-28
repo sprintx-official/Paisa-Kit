@@ -75,7 +75,7 @@ Status: open. Priority: high.
 
 **The problem.** We have no sandbox account yet. The guides leave open how the signature is encoded (one text sample encodes it twice, the request samples once), the exact shape of the status reply, the status values other than `PAID`, and whether a success reply to the wallet request means money was taken. Hosted checkout and refunds are not built, as we have no guide for them.
 
-**Today.** Only a signed status reply saying `PAID` marks a payment paid. Anything unclear stays `pending`.
+**Today.** Only a signed status reply saying `PAID` marks a payment paid. Anything unclear stays `pending`. The package is marked private, so it is not released to npm.
 
 **Planned fix.** Run both calls in the sandbox, and add hosted checkout when its guide is available.
 
@@ -83,3 +83,4 @@ Status: open. Priority: high.
 
 - A wallet payment and its status check succeed in the sandbox.
 - The package README lists the sandbox results.
+- The package is no longer marked private.
