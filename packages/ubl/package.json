@@ -1,6 +1,6 @@
 {
   "name": "@paisakit/ubl",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Unofficial PaisaKit provider for UBL hosted card checkout.",
   "license": "MIT",
   "repository": {
