@@ -4,10 +4,11 @@ import { NestFactory } from "@nestjs/core";
 import { PaisaKitModule } from "@paisakit/nestjs";
 import { appUrl, handle } from "./payments.js";
 import { ShopController } from "./shop.controller.js";
+import { WalletController } from "./wallet.controller.js";
 
 @Module({
   imports: [PaisaKitModule.forReturn({ path: "return", handler: handle })],
-  controllers: [ShopController],
+  controllers: [ShopController, WalletController],
 })
 class AppModule {}
 

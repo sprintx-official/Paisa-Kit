@@ -9,7 +9,7 @@ export class ShopController {
   @Get()
   @Header("content-type", "text/html; charset=utf-8")
   home(): string {
-    return '<!doctype html><a href="/checkout">Pay PKR 10.00</a>';
+    return '<!doctype html><a href="/checkout">Pay PKR 10.00</a> <a href="/wallet">Pay with Easypaisa</a>';
   }
 
   @Get("checkout")

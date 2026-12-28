@@ -147,6 +147,9 @@ importers:
       '@paisakit/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@paisakit/easypaisa':
+        specifier: workspace:*
+        version: link:../../packages/easypaisa
       '@paisakit/express':
         specifier: workspace:*
         version: link:../../packages/express
@@ -171,6 +174,9 @@ importers:
       '@paisakit/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@paisakit/easypaisa':
+        specifier: workspace:*
+        version: link:../../packages/easypaisa
       '@paisakit/nestjs':
         specifier: workspace:*
         version: link:../../packages/nestjs
@@ -193,6 +199,9 @@ importers:
       '@paisakit/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@paisakit/easypaisa':
+        specifier: workspace:*
+        version: link:../../packages/easypaisa
       '@paisakit/next':
         specifier: workspace:*
         version: link:../../packages/next
