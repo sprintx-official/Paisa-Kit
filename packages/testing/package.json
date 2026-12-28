@@ -1,6 +1,6 @@
 {
   "name": "@paisakit/testing",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "PaisaKit testing helpers: a local mock payment gateway for tests and CI.",
   "license": "MIT",
   "repository": {

@@ -1,6 +1,6 @@
 {
   "name": "@paisakit/nestjs",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "PaisaKit adapter for NestJS on the Express platform.",
   "license": "MIT",
   "repository": {
