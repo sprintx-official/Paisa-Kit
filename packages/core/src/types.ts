@@ -69,6 +69,8 @@ export interface WalletPaymentInput {
   orderId: string;
   amount: Money;
   mobile: string;
+  /** The customer's email. Some providers, such as Easypaisa, require it. */
+  email?: string;
   description?: string;
 }
 
