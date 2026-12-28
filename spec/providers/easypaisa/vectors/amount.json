@@ -1,0 +1,48 @@
+{
+  "specVersion": 1,
+  "provider": "easypaisa",
+  "vectors": [
+    {
+      "id": "amount-one-decimal",
+      "kind": "amount",
+      "inputs": {
+        "amount": "25.5"
+      },
+      "expected": {
+        "minor": "2550",
+        "decimal": "25.50"
+      }
+    },
+    {
+      "id": "amount-whole",
+      "kind": "amount",
+      "inputs": {
+        "amount": "25"
+      },
+      "expected": {
+        "minor": "2500",
+        "decimal": "25.00"
+      }
+    },
+    {
+      "id": "amount-too-precise",
+      "kind": "amount",
+      "inputs": {
+        "amount": "1.005"
+      },
+      "expected": {
+        "error": true
+      }
+    },
+    {
+      "id": "amount-negative",
+      "kind": "amount",
+      "inputs": {
+        "amount": "-1"
+      },
+      "expected": {
+        "error": true
+      }
+    }
+  ]
+}

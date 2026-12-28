@@ -1,0 +1,56 @@
+{
+  "specVersion": 1,
+  "provider": "easypaisa",
+  "vectors": [
+    {
+      "id": "wallet-request",
+      "kind": "signature",
+      "rule": "walletRequest",
+      "inputs": {
+        "fields": {
+          "orderId": "ORD-1001",
+          "storeId": "1001",
+          "transactionAmount": "1234.50",
+          "transactionType": "MA",
+          "mobileAccountNo": "03000000000",
+          "emailAddress": "buyer@shop.example"
+        }
+      },
+      "expected": {
+        "message": "{\"orderId\":\"ORD-1001\",\"storeId\":\"1001\",\"transactionAmount\":\"1234.50\",\"transactionType\":\"MA\",\"mobileAccountNo\":\"03000000000\",\"emailAddress\":\"buyer@shop.example\"}"
+      }
+    },
+    {
+      "id": "wallet-request-absent-field",
+      "kind": "signature",
+      "rule": "walletRequest",
+      "inputs": {
+        "fields": {
+          "orderId": "ORD-1001",
+          "storeId": "1001",
+          "transactionAmount": "1234.50",
+          "transactionType": "MA",
+          "mobileAccountNo": "03000000000"
+        }
+      },
+      "expected": {
+        "message": "{\"orderId\":\"ORD-1001\",\"storeId\":\"1001\",\"transactionAmount\":\"1234.50\",\"transactionType\":\"MA\",\"mobileAccountNo\":\"03000000000\"}"
+      }
+    },
+    {
+      "id": "status-request",
+      "kind": "signature",
+      "rule": "statusRequest",
+      "inputs": {
+        "fields": {
+          "orderId": "ORD-1001",
+          "accountNum": "100000001",
+          "storeId": "1001"
+        }
+      },
+      "expected": {
+        "message": "{\"orderId\":\"ORD-1001\",\"accountNum\":\"100000001\",\"storeId\":\"1001\"}"
+      }
+    }
+  ]
+}
