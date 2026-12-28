@@ -49,6 +49,6 @@ If the workflow fails before staging anything, fix the cause, delete the tag and
 
 ## Before the first release
 
-- Provider packages need one real sandbox run per supported feature.
+- Provider packages need one real sandbox run per supported feature. A package that is not ready has `"private": true` in its `package.json`, and the Release workflow does not pack it. `@paisakit/easypaisa` is held back this way.
 - The public docs, license and security contact must be published.
 - Permission to publish integration details must be confirmed.
