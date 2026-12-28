@@ -50,18 +50,19 @@ Status: open. Priority: high.
 
 - A pending payment can be resolved from code, shown by a test and a sandbox run.
 
-## 4. UBL refunds are not proven
+## 4. UBL refunds are not proven in production
 
 Status: open. Priority: medium.
 
-**What happens.** A refund of a paid order on the demo sandbox account is refused with code `6888`, "Not enough captured amount". An unpaid order is refused with code `6837`.
+**What happens.** On the demo sandbox account, refunds sent minutes after payment were refused with code `6888`, "Not enough captured amount". Refunds sent later succeeded. An unpaid order is refused with code `6837`.
 
-**The problem.** A successful refund has only been seen against the mock gateway. Finalization reports nothing left to capture, so the payment was captured. The likely reason is that the amount is not yet settled to the merchant, which we have not confirmed.
+**The problem.** No refund has been run on a production account. The likely reason for the early refusal is that the amount was not yet settled to the merchant, which the bank has not confirmed. We also do not know how long settlement takes.
 
 **Today.** Refunds are off by default.
 
-**Planned fix.** Ask the bank when a payment can be refunded, and test one after it has settled.
+**Planned fix.** Ask the bank when a payment can be refunded, and test one refund on a production account.
 
 **Done when.**
 
-- A refund succeeds in the sandbox.
+- A refund succeeds on a production account.
+- The package README says when a paid order can be refunded.

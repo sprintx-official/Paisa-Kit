@@ -22,4 +22,7 @@ Refunds are off by default. Ask the bank to enable them for your account, then s
 | `pending` | Check with the bank before you try again |
 | `failed` | The bank refused. Read `providerCode` and `message` |
 
+A refund sent soon after payment can be refused with code `6888`, "Not enough captured amount".
+A payment takes some time to settle. In the sandbox, refunds sent later succeeded.
+
 PaisaKit sends a refund once and never retries it on its own.

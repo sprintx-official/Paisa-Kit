@@ -116,7 +116,8 @@ Checked on the demo account in December 2026.
 | Customer pressed Cancel                    | `cancelled`, code `6824`                          |
 | Finalization without paying                | `failed`, code `6820`                             |
 | Finalization of an unknown transaction     | `failed`, code `6804`                             |
-| Refund of a paid order                     | Refused, code `6888` "Not enough captured amount" |
+| Refund minutes after payment               | Refused, code `6888` "Not enough captured amount" |
+| Refund sent later                          | Succeeded, code `0`                               |
 | Refund of an unpaid order                  | Refused, code `6837`                              |
 
-An approval code was returned for each paid payment. The same results were seen through the Express, Next.js and NestJS adapters. Not yet checked: a pending result and a successful refund.
+An approval code was returned for each paid payment. The same results were seen through the Express, Next.js and NestJS adapters. Not yet checked: a pending result and a refund in production.
