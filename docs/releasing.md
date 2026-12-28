@@ -29,18 +29,23 @@ Pick the packages, the bump type (`patch` for a fix, `minor` for a feature or, i
    git push origin v0.1.0
    ```
 
-5. The Release workflow runs. It checks that the tag matches the package versions (`pnpm check:release-tag v0.1.0`), re-runs every check, builds and publishes all packages with npm provenance. Nobody publishes from a laptop.
-6. Create a GitHub release from the tag with the changelog text.
+5. The Release workflow runs. It checks that the tag matches the package versions (`pnpm check:release-tag v0.1.0`), re-runs every check, builds, packs each package and stages it on npm with provenance. Nothing is installable yet.
+6. A maintainer approves the staged packages with two-factor authentication, on npmjs.com under **Staged Packages** or with `npm stage approve <stage-id>`. Approve `core` first, then the providers, then the adapters. To hold a package back, do not approve it.
+7. Install the released packages in an empty project and import each one.
+8. Create a GitHub release from the tag with the changelog text.
 
-If the workflow fails before publishing, fix the cause, delete the tag and push it again. If some packages were already published, bump to the next patch version instead of reusing a version number.
+Nobody publishes from a laptop. The reasoning is in [ADR 0015](adr/0015-staged-npm-releases.md).
+
+The first time a package name is released, npm publishes a public placeholder version, `0.0.0-stage`, until the staged version is approved.
+
+If the workflow fails before staging anything, fix the cause, delete the tag and push it again. If some packages were already staged, reject them and release the next patch version instead of reusing a version number.
 
 ## One-time setup (admin)
 
-- Create the `@paisakit` scope or organization on npm and make it owned by the team.
-- Create an npm automation token with publish rights for the scope and store it as the repository secret `NPM_TOKEN`.
-- Add the `repository` field (the GitHub URL) to each published `package.json`. Provenance needs it and publishing fails without it.
+- Create the `@paisakit` organization on npm and make it owned by the team.
+- Turn on two-factor authentication for every npm account that approves releases.
+- Create a granular access token for the scope that can stage packages but not publish them directly, and store it as the repository secret `NPM_TOKEN`. Tokens expire, so note the date and replace it in time.
 - Protect the `v*` tags so only maintainers can create them.
-- Add a `README.md` to each published package, so the npm page has content.
 
 ## Before the first release
 

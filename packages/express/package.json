@@ -3,6 +3,11 @@
   "version": "0.0.0",
   "description": "PaisaKit adapter for Express.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sprintx-official/Paisa-Kit.git",
+    "directory": "packages/express"
+  },
   "type": "module",
   "main": "./dist/cjs/index.js",
   "types": "./dist/index.d.ts",

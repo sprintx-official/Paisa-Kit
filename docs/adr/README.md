@@ -45,3 +45,4 @@ What gets easier, what gets harder, and what is left open.
 | [0012](0012-adapters-and-dual-builds.md)               | Adapters and dual ESM and CommonJS builds         |
 | [0013](0013-docs-site.md)                              | Docs site with Fumadocs, built on Node 22+        |
 | [0014](0014-easypaisa-signing-and-confirmation.md)     | Easypaisa: signed messages and status check       |
+| [0015](0015-staged-npm-releases.md)                    | Releases are staged on npm and approved by hand   |
