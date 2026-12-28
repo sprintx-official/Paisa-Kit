@@ -32,7 +32,14 @@ jobs:
       - run: pnpm test
       - run: pnpm spec:test
       - run: pnpm build
-      - name: Publish
-        run: pnpm -r publish --access public --provenance --no-git-checks
+      - name: Install an npm version with staged publishing
+        run: npm install --global npm@11.21.3
+      - name: Pack
+        run: pnpm -r --filter "./packages/*" pack --pack-destination "$RUNNER_TEMP/packs"
+      - name: Stage for approval
+        run: |
+          for tarball in "$RUNNER_TEMP"/packs/*.tgz; do
+            npm stage publish "$tarball" --access public --provenance
+          done
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -3,6 +3,11 @@
   "version": "0.0.0",
   "description": "Unofficial PaisaKit provider for Easypaisa wallet payment and status check.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sprintx-official/Paisa-Kit.git",
+    "directory": "packages/easypaisa"
+  },
   "type": "module",
   "main": "./dist/cjs/index.js",
   "types": "./dist/index.d.ts",
