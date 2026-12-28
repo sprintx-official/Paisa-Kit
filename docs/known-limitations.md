@@ -66,3 +66,20 @@ Status: open. Priority: medium.
 
 - A refund succeeds on a production account.
 - The package README says when a paid order can be refunded.
+
+## 5. Easypaisa is not yet checked against Easypaisa
+
+Status: open. Priority: high.
+
+**What happens.** The Easypaisa package is built from the integration guides and tested against our own mock gateway only.
+
+**The problem.** We have no sandbox account yet. The guides leave open how the signature is encoded (one text sample encodes it twice, the request samples once), the exact shape of the status reply, the status values other than `PAID`, and whether a success reply to the wallet request means money was taken. Hosted checkout and refunds are not built, as we have no guide for them.
+
+**Today.** Only a signed status reply saying `PAID` marks a payment paid. Anything unclear stays `pending`.
+
+**Planned fix.** Run both calls in the sandbox, and add hosted checkout when its guide is available.
+
+**Done when.**
+
+- A wallet payment and its status check succeed in the sandbox.
+- The package README lists the sandbox results.
