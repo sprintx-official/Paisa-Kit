@@ -33,6 +33,16 @@ runs against it.
 The outcomes are `success`, `declined`, `cancelled`, `pending`, `timeout`, `server_error`,
 `wrong_order` and `wrong_amount`.
 
+## Test the Easypaisa provider
+
+`createMockEasypaisaGateway` answers in the shape of Easypaisa and checks your signatures.
+
+<CodeSample name="fakeEasypaisa" />
+
+The outcomes are `success`, `low_balance`, `no_account`, `system_error`, `invalid_store`,
+`not_paid`, `timeout`, `server_error`, `bad_signature`, `unsigned`, `wrong_order`, `wrapped` and
+`spaced`. The last two only change how the reply is laid out.
+
 <Callout type="warn" title="A fake is not the bank">
 It copies the shape of requests and responses, not the bank's behaviour. Test in the sandbox before
 you go live.

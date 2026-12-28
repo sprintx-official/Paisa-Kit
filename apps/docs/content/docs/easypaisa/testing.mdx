@@ -1,0 +1,32 @@
+---
+title: Testing and going live
+description: Try Easypaisa payments on your machine, then in the sandbox.
+---
+
+## On your machine
+
+`createMockEasypaisaGateway` from `@paisakit/testing` answers in the shape of Easypaisa, so you can
+test without an account. It makes and checks real signatures.
+
+<CodeSample name="fakeEasypaisa" />
+
+The [fake server](/docs/fake-server) page lists the outcomes you can set.
+
+## In the sandbox
+
+The provider uses the sandbox unless you set `environment: "production"`. You need test credentials
+from Easypaisa and your public key uploaded in their portal. See [Sandbox testing](/docs/sandbox).
+
+We have not run this package in the sandbox yet. Check these yourself:
+
+- A wallet payment is accepted and the status check reports it `paid`.
+- A reply passes the signature check with Easypaisa's public key.
+- What the status check says before the customer approves, and after a refusal.
+
+## Going live
+
+- Set `environment: "production"` and the `baseUrl` from Easypaisa.
+- Use your production credentials and keys, kept apart from the test ones.
+- Keep checking `pending` orders until they settle one way or the other.
+
+Read [Before you go live](/docs/before-you-go-live) for the details.

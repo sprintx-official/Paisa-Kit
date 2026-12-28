@@ -2,6 +2,7 @@ import { Money, createCallbackHandler } from "@paisakit/core";
 import { paymentReturn, sendToPayment } from "@paisakit/express";
 import { createUblProvider } from "@paisakit/ubl";
 import express from "express";
+import { wallet } from "./wallet.mjs";
 
 const appUrl = process.env.APP_URL ?? "http://localhost:3000";
 
@@ -23,9 +24,12 @@ const handle = createCallbackHandler({
 const app = express();
 
 app.all("/return", paymentReturn(handle));
+app.use("/wallet", wallet);
 
 app.get("/", (_req, res) => {
-  res.send('<!doctype html><a href="/checkout">Pay PKR 10.00</a>');
+  res.send(
+    '<!doctype html><a href="/checkout">Pay PKR 10.00</a> <a href="/wallet">Pay with Easypaisa</a>',
+  );
 });
 
 app.get("/checkout", async (_req, res) => {

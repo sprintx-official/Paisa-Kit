@@ -8,7 +8,7 @@ The sandbox is the provider's test system. You need test credentials from the pr
 ## Settings
 
 Providers use the sandbox unless you set `environment: "production"`. Production also needs the
-`baseUrl` the bank gives you.
+`baseUrl` your provider gives you.
 
 | Variable in our examples | What it is |
 | --- | --- |
@@ -16,6 +16,12 @@ Providers use the sandbox unless you set `environment: "production"`. Production
 | `UBL_USERNAME` | The API user name |
 | `UBL_PASSWORD` | The API password |
 | `UBL_BASE_URL` | Only when the bank gives you a different address |
+| `EASYPAISA_STORE_ID` | Your Easypaisa store id |
+| `EASYPAISA_USERNAME`, `EASYPAISA_PASSWORD` | The API login |
+| `EASYPAISA_ACCOUNT_NUMBER` | Your merchant account number |
+| `EASYPAISA_PRIVATE_KEY` | Your RSA private key |
+| `EASYPAISA_PUBLIC_KEY` | Easypaisa's public key |
+| `EASYPAISA_BASE_URL` | Only when you are given a different address |
 
 Keep real values out of your repository.
 

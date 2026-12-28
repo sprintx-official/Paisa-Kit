@@ -70,8 +70,8 @@ export const features = [
 
 export const providers = [
   { name: "UBL", detail: "Hosted card checkout in PKR", status: "Available" },
+  { name: "Easypaisa", detail: "Wallet payment, not yet sandbox tested", status: "Preview" },
   { name: "JazzCash", detail: "Hosted checkout and wallet", status: "Planned" },
-  { name: "Easypaisa", detail: "Hosted checkout and wallet", status: "Planned" },
 ];
 
 export const frameworks: { name: string; detail: string; icon: Logo | null }[] = [

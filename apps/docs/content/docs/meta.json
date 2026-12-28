@@ -13,6 +13,7 @@
     "---Providers---",
     "providers",
     "ubl",
+    "easypaisa",
     "---Adapters---",
     "express",
     "nextjs",

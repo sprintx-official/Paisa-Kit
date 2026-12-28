@@ -17,12 +17,16 @@ payment provider.
 | --- | --- |
 | `@paisakit/core` | Money, payment states, errors and the callback handler |
 | `@paisakit/ubl` | UBL hosted card checkout |
+| `@paisakit/easypaisa` | Easypaisa wallet payment and status check |
 | `@paisakit/express` | Adapter for Express 4 and 5 |
 | `@paisakit/next` | Adapter for Next.js App Router |
 | `@paisakit/nestjs` | Adapter for NestJS 11 and 12 |
 | `@paisakit/testing` | A local fake provider for your tests |
 
 ## How a payment works
+
+This is the hosted checkout flow, used by UBL. [Easypaisa](/docs/easypaisa) wallet payment has no
+payment page.
 
 <Steps>
 <Step>

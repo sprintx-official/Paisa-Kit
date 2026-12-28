@@ -106,6 +106,19 @@ export const sampleSets: Record<string, Tab[]> = {
   logger: [{ label: "Logger", variants: [variant("ESM", "payments.ts", "logger.ts")] }],
   fakeServer: [{ label: "Fake server", variants: [variant("ESM", "fake.ts", "fake-server.ts")] }],
   fakeUbl: [{ label: "Fake UBL", variants: [variant("ESM", "fake-ubl.ts", "fake-ubl.ts")] }],
+  fakeEasypaisa: [
+    {
+      label: "Fake Easypaisa",
+      variants: [variant("ESM", "fake-easypaisa.ts", "fake-easypaisa.ts")],
+    },
+  ],
+  easypaisaSetup: [
+    { label: "Provider", variants: [variant("ESM", "easypaisa-setup.ts", "easypaisa-setup.ts")] },
+  ],
+  easypaisaPay: [{ label: "Payment", variants: [variant("ESM", "pay.ts", "easypaisa-pay.ts")] }],
+  easypaisaStatus: [
+    { label: "Status", variants: [variant("ESM", "confirm.ts", "easypaisa-status.ts")] },
+  ],
   ublSetup: [{ label: "Provider", variants: [variant("ESM", "shop.ts", "ubl-setup.ts")] }],
   ublCheckout: [
     { label: "Checkout", variants: [variant("ESM", "checkout.ts", "ubl-checkout.ts")] },
