@@ -77,6 +77,16 @@ How to compute the signature:
    (for HMAC, `key` is the HMAC key; for plain hashes `key` is ignored).
 7. Encode the digest with `encoding`: `hex-lower`, `hex-upper` or `base64`.
 
+### RSA rules
+
+A rule with `"algorithm": "rsa-sha256"` signs with the merchant's private key and is verified
+with a public key. It has no `key`. With `"message": { "format": "json", "fields": [...] }` the
+message is a compact JSON object: the listed fields, in that order, without spaces, leaving out
+fields that are not given. Encode the signature with `encoding`.
+
+No key is ever stored here, so a vector for such a rule holds only `expected.message`. Each SDK
+tests signing and verification with a key pair it creates while the test runs.
+
 Verification must compare signatures in constant time and treat a mismatch as `SIGNATURE_INVALID`.
 
 ## Vector files

@@ -1,0 +1,88 @@
+{
+  "specVersion": 1,
+  "id": "easypaisa",
+  "name": "Easypaisa mobile account",
+  "notes": "Unofficial. Direct wallet payment and status check. Requests and responses are JSON, signed with RSA 2048. The login header is named Credentials and holds base64 of user name and password. A payment counts as paid only when the status check reports PAID.",
+  "environments": {
+    "sandbox": {
+      "baseUrl": "https://easypaystg.easypaisa.com.pk/easypay-service/rest/v5"
+    },
+    "production": {
+      "baseUrl": null
+    }
+  },
+  "amount": {
+    "currency": "PKR",
+    "exponent": 2,
+    "format": "decimal"
+  },
+  "fields": {
+    "walletRequest": {
+      "orderId": {
+        "type": "string",
+        "required": true
+      },
+      "storeId": {
+        "type": "string",
+        "required": true
+      },
+      "transactionAmount": {
+        "type": "string",
+        "required": true
+      },
+      "transactionType": {
+        "type": "string",
+        "required": true
+      },
+      "mobileAccountNo": {
+        "type": "string",
+        "required": true
+      },
+      "emailAddress": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "statusRequest": {
+      "orderId": {
+        "type": "string",
+        "required": true
+      },
+      "accountNum": {
+        "type": "string",
+        "required": true
+      },
+      "storeId": {
+        "type": "string",
+        "required": true
+      }
+    }
+  },
+  "signing": {
+    "walletRequest": {
+      "algorithm": "rsa-sha256",
+      "signatureField": "signature",
+      "message": {
+        "format": "json",
+        "fields": [
+          "orderId",
+          "storeId",
+          "transactionAmount",
+          "transactionType",
+          "mobileAccountNo",
+          "emailAddress"
+        ]
+      },
+      "encoding": "base64"
+    },
+    "statusRequest": {
+      "algorithm": "rsa-sha256",
+      "signatureField": "signature",
+      "message": {
+        "format": "json",
+        "fields": ["orderId", "accountNum", "storeId"]
+      },
+      "encoding": "base64"
+    }
+  }
+}

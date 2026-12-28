@@ -4,6 +4,7 @@
     { "path": "packages/core" },
     { "path": "packages/testing" },
     { "path": "packages/ubl" },
+    { "path": "packages/easypaisa" },
     { "path": "packages/express" },
     { "path": "packages/next" },
     { "path": "packages/nestjs" }

@@ -44,3 +44,4 @@ What gets easier, what gets harder, and what is left open.
 | [0011](0011-ubl-return-and-finalization.md)            | UBL: signed return URL and finalization           |
 | [0012](0012-adapters-and-dual-builds.md)               | Adapters and dual ESM and CommonJS builds         |
 | [0013](0013-docs-site.md)                              | Docs site with Fumadocs, built on Node 22+        |
+| [0014](0014-easypaisa-signing-and-confirmation.md)     | Easypaisa: signed messages and status check       |

@@ -211,6 +211,16 @@ importers:
 
   packages/core: {}
 
+  packages/easypaisa:
+    dependencies:
+      '@paisakit/core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      '@paisakit/testing':
+        specifier: workspace:*
+        version: link:../testing
+
   packages/express:
     dependencies:
       '@paisakit/core':
