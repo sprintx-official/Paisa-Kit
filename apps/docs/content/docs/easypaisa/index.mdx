@@ -1,0 +1,67 @@
+---
+title: Easypaisa overview
+description: Mobile account payments through your own Easypaisa merchant account.
+---
+
+With `@paisakit/easypaisa` your server asks Easypaisa to charge a customer's mobile account, then
+asks what happened. There is no payment page and no redirect.
+
+<Callout type="warn" title="Not yet tried against Easypaisa">
+This package is tested against a local fake only. Run it in Easypaisa's sandbox before you rely on
+it. PaisaKit is not affiliated with or endorsed by Easypaisa.
+</Callout>
+
+## What it supports
+
+| Feature | Supported |
+| --- | --- |
+| Mobile account (wallet) payment in PKR | Yes |
+| Status check | Yes |
+| Hosted checkout | Not yet |
+| Refund | No |
+| Payment notifications | No |
+
+## What you need from Easypaisa
+
+- A store id, an API user name and an API password
+- Your merchant account number
+- Their public key, downloaded from the merchant portal
+- For production, the API address
+
+Keep these on your server, in environment variables or a secret store. Never put them in code or
+send them to the browser.
+
+## Make your keys
+
+Every request is signed with your own RSA key of 2048 bits or more.
+
+```bash
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out easypaisa-private.pem
+openssl pkey -in easypaisa-private.pem -pubout -out easypaisa-public.pem
+```
+
+In the merchant portal, open Account Settings, then Public Key Configuration. Upload
+`easypaisa-public.pem` and download Easypaisa's public key. Keep your private key on the server and
+out of your code repository.
+
+## Install
+
+You need `@paisakit/core` and `@paisakit/easypaisa`. See [Installation](/docs/installation).
+
+## Create the provider
+
+<CodeSample name="easypaisaSetup" />
+
+| Setting | Required | Meaning |
+| --- | --- | --- |
+| `storeId` | Yes | Your store id |
+| `userName`, `password` | Yes | Your API login |
+| `accountNumber` | Yes | Your merchant account number |
+| `privateKey` | Yes | Your RSA private key, in PEM form |
+| `easypaisaPublicKey` | Yes | Easypaisa's public key, in PEM form |
+| `environment` | No | `sandbox` (default) or `production` |
+| `baseUrl` | In production | API address |
+| `timeoutMs` | No | Time limit for each request. 30 seconds by default |
+| `logger` | No | A PaisaKit logger |
+
+Next: [accept a payment](/docs/easypaisa/accept-a-payment).

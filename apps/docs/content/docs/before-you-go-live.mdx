@@ -1,6 +1,6 @@
 ---
 title: Before you go live
-description: Two things to plan for before you take real payments.
+description: What to plan for before you take real payments.
 ---
 
 ## UBL has no status check
@@ -10,6 +10,12 @@ bank does not answer, the order stays `pending`.
 
 **What to do:** check orders that stay `pending` in the bank's merchant portal before you cancel or
 ship them.
+
+## Easypaisa is not sandbox tested
+
+The Easypaisa package is built from the integration guides and tested against a local fake.
+
+**What to do:** run a wallet payment and a status check in Easypaisa's sandbox first.
 
 ## More than one server needs a shared store
 

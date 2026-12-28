@@ -59,6 +59,9 @@ importers:
       '@paisakit/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@paisakit/easypaisa':
+        specifier: workspace:*
+        version: link:../../packages/easypaisa
       '@paisakit/express':
         specifier: workspace:*
         version: link:../../packages/express

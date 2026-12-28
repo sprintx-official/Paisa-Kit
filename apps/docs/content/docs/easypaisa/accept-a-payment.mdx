@@ -1,0 +1,41 @@
+---
+title: Accept a payment
+description: Ask for a wallet payment, then confirm it with the status check.
+---
+
+A wallet payment takes two calls. The first asks for the money. Only the second can tell you it
+arrived.
+
+## Ask for the payment
+
+<CodeSample name="easypaisaPay" />
+
+| Input | Rule |
+| --- | --- |
+| `orderId` | Required. Use a new one for every payment attempt |
+| `amount` | A `Money` value above zero |
+| `mobile` | 11 digits, `03XXXXXXXXX` |
+| `email` | Required by Easypaisa |
+
+The result is `pending` or `failed`, never `paid`. Save the order id before you call, so you can
+check it even if your server never gets an answer.
+
+## Confirm it
+
+<CodeSample name="easypaisaStatus" />
+
+`paid` comes only from a reply signed by Easypaisa. Compare the amount with your order, as above,
+before you fulfil it.
+
+While the status is `pending`, check again later. Nothing calls your server when the payment
+changes, so your app has to ask.
+
+<Callout type="warn" title="Do not charge twice">
+Never send the same payment again because it is `pending`. The money may already have moved.
+</Callout>
+
+## Adapters
+
+The [Express](/docs/express), [Next.js](/docs/nextjs) and [NestJS](/docs/nestjs) adapters handle
+payment pages and callbacks. A wallet payment has neither, so call these two methods from your own
+route. Each example app in the repository has a `/wallet` page that does this.

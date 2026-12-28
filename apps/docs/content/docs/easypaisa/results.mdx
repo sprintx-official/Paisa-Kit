@@ -1,0 +1,40 @@
+---
+title: Results and errors
+description: What Easypaisa payments return and what can go wrong.
+---
+
+## Payment result
+
+| Field | Meaning |
+| --- | --- |
+| `status` | `paid`, `pending` or `failed` |
+| `orderId` | Your order id |
+| `amount` | What you asked for, or what Easypaisa reports for a confirmed status check |
+| `providerTransactionId` | Easypaisa's transaction id, when the payment request was accepted |
+| `providerCode`, `message` | Easypaisa's response code and description, when it answered |
+
+Decide with `status`. Use the code and message for your logs and support.
+
+## How answers become statuses
+
+| Answer | Status |
+| --- | --- |
+| Status check says `PAID`, signed | `paid` |
+| Payment request refused: `0013` low balance, `0014` no such account | `failed` |
+| Payment request accepted (`0000`) | `pending` |
+| Any other status or code | `pending` |
+| No answer, an unreadable one, or one without a signature | `pending` |
+
+## Errors
+
+| Code | When |
+| --- | --- |
+| `CONFIG_ERROR` | A setting or key is missing or unusable |
+| `VALIDATION_ERROR` | The order id, amount, mobile number or email is not acceptable. Nothing was sent |
+| `PROVIDER_ERROR` | Easypaisa refused your login, store or signature. `details.providerCode` says why |
+| `SIGNATURE_INVALID` | A reply had a wrong signature, or was for another order |
+| `UNSUPPORTED_OPERATION` | You called `createCheckout` or `verifyCallback` |
+
+After `SIGNATURE_INVALID` the outcome is unknown. Run the status check before doing anything else.
+
+See [Errors](/docs/errors) for how to catch them.

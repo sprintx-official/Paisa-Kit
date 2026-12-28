@@ -29,6 +29,11 @@ description: What the SDK guarantees and what is still your job.
 The logger writes one JSON line per entry to standard error. Pass `sink` to send entries elsewhere.
 They arrive already redacted.
 
+## Easypaisa signatures
+
+Requests are signed with your private key. A reply counts only when its signature matches
+Easypaisa's public key, and an unsigned reply stays `pending`.
+
 ## UBL return URL
 
 The UBL provider adds the order id, the amount and a signature to your return URL, and rejects a
